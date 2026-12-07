@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كلماتي 5000 · Kalimati 5000</title>
-<meta name="description" content="كلماتي 5000: اشهر 5000 كلمة انجليزية مع التصريفات، الجمل، الاختبارات والمراجعة.">
+<meta name="description" content="كلماتي 5000: تعلّم أشهر 5000 كلمة إنجليزية بالمعنى السعودي، التصريفات، الجمل، الاختبارات والمراجعة.">
 <meta name="theme-color" content="#2445d6">
 <meta property="og:title" content="كلماتي 5000 · Kalimati 5000">
-<meta property="og:description" content=" اشهر 5000 كلمة انجليزية مع المعنى والجمل والاختبارات.">
+<meta property="og:description" content="تعلّم أشهر 5000 كلمة إنجليزية مع المعنى والجمل والاختبارات.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232445d6'/><rect x='12' y='9' width='40' height='46' rx='7' fill='%23fff'/><text x='32' y='33' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%232445d6'>Aa</text><text x='32' y='49' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='12' fill='%23ff5a3c'>5000</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,9 +56,9 @@ nav.tabs .n{font-size:12px;background:var(--acc);color:#fff;border-radius:999px;
    <a href="#browse" data-v="browse" data-t="tBrowse">الكلمات</a>
    <a href="#study" data-v="study" data-t="tStudy">بطاقات الحفظ</a>
    <a href="#quiz" data-v="quiz" data-t="tQuiz">اختبار المعنى</a>
-   <a href="#fill" data-v="fill" data-t="tFill">اكمل الفراغ</a>
+   <a href="#fill" data-v="fill" data-t="tFill">أكمل الفراغ</a>
    <a href="#review" data-v="review"><span data-t="tReview">المراجعة</span> <span class="n" id="revN">0</span></a>
-   <a href="#progress" data-v="progress" data-t="tProgress">تقدمي</a>
+   <a href="#progress" data-v="progress" data-t="tProgress">تقدّمي</a>
   </nav>
   <div class="search" id="searchBox"><input id="q" type="search" autocomplete="off" data-ph="ph" placeholder="ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)"></div>
  </div>
@@ -93,7 +93,7 @@ select.sel{border:1px solid var(--line);background:var(--card);border-radius:10p
   <select class="sel" id="posF" aria-label="POS"></select>
   <select class="sel" id="stF" aria-label="status"></select>
   <select class="sel" id="setF" aria-label="set"></select>
-  <button class="chip" id="addBtn" type="button" data-t="addWord">+ اضافة كلمة</button>
+  <button class="chip" id="addBtn" type="button" data-t="addWord">+ إضافة كلمة</button>
  </div>
  <p class="meta" id="count"></p>
  <div class="grid" id="grid"><div class="empty" id="loading">…</div></div>
@@ -158,6 +158,19 @@ form.ed{display:grid;gap:10px}form.ed label{display:grid;gap:4px;font-size:14px;
 form.ed input,form.ed select{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:var(--bg);min-height:44px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#121833;color:#fff;padding:10px 18px;border-radius:12px;z-index:40;font-size:15px}
 .toast[hidden]{display:none}
+.spk{flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:light-dark(#2445d6,#9db0ff);display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+.spk svg{width:20px;height:20px}.spk.sm{width:34px;height:34px}.spk.sm svg{width:17px;height:17px}.spk.lg{width:48px;height:48px}.spk.lg svg{width:24px;height:24px}
+.spk:hover{border-color:#2445d6}.spk.on{background:#2445d6;border-color:#2445d6;color:#fff;animation:spkp 1.1s ease-in-out infinite}
+@keyframes spkp{50%{box-shadow:0 0 0 7px rgba(36,69,214,.18)}}
+.spd{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.spd span{padding:0 10px;font-size:13px;color:var(--mute)}
+.spd button{border:0;background:transparent;padding:6px 11px;min-height:40px;font-size:14px;color:var(--ink);direction:ltr}
+.spd button[aria-pressed=true]{background:#2445d6;color:#fff}
+.hwrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;direction:ltr}.eh .e{flex:1}
+.pv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.pv>b{font-size:14px;color:var(--mute);font-weight:500}
+.pv button{direction:ltr}
+.flip .hwrow{justify-content:center}
 @media(max-width:600px){.ring svg{width:48px;height:48px}.top{gap:10px}table.forms th{width:50%}.wc .hw{font-size:21px}}
 </style>
 <div class="ov" id="ov" hidden><div class="card" id="cardBox" role="dialog" aria-modal="true"></div></div>
@@ -172,13 +185,15 @@ const LV=['A1','A2','B1','B2','C1'];
 const POS_AR={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف/حال',preposition:'حرف جر',conjunction:'أداة ربط',pronoun:'ضمير',determiner:'محدِّد',exclamation:'تعجّب',number:'عدد','modal verb':'فعل ناقص (modal)','auxiliary verb':'فعل مساعد',article:'أداة','infinitive marker':'علامة المصدر'};
 const T={
  ar:{title:'كلماتي 5000',sub:'أشهر 5000 كلمة من Oxford',tBrowse:'الكلمات',tStudy:'بطاقات الحفظ',tQuiz:'اختبار المعنى',tFill:'أكمل الفراغ',tReview:'المراجعة',tProgress:'تقدّمي',ph:'ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)',addWord:'+ إضافة كلمة',more:'عرض المزيد',lvNote:'المستويات حسب تصنيف أكسفورد الرسمي: كلمات Oxford 3000 من A1 إلى B2، والكلمات الإضافية في Oxford 5000 من B2 إلى C1.',stX:'الكلمات الجديدة (5000)',fixed:'كلمة ثابتة: لا تتغير صيغتها.',all:'الكل',allPos:'كل الأنواع',allSt:'كل الحالات',stL:'محفوظة',stN:'غير محفوظة',stF:'المفضلة',stR:'تحتاج مراجعة',allSets:'كل المجموعات',set:'مجموعة',shown:(n,t)=>`${n} كلمة من ${t}`,learned:'محفوظة',fav:'مفضلة',rev:'للمراجعة',
+  listen:'استمع',listenW:'استمع للكلمة',listenS:'استمع للجملة',speed:'سرعة النطق',byPos:'النطق حسب نوع الكلمة:',noTts:'متصفحك ما يدعم النطق الصوتي، جرب متصفح ثاني مثل Chrome أو Safari.',ttsErr:'ما قدرنا نشغل الصوت، جرب مرة ثانية.',noEn:'ما لقينا صوت إنجليزي أمريكي في جهازك، بنستخدم الصوت المتوفر.',
   forms:'التصريفات',verb:'الفعل',noun:'الاسم',adj:'الصفة',adv:'الظرف',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'غير معدود (لا جمع له)',plo:'يُستخدم بصيغة الجمع فقط',comp:'Comparative',sup:'Superlative',nong:'لا تُستخدم عادة للمقارنة',ex:'أمثلة',related:'كلمات مشتقة من القائمة',defn:'التعريف',prev:'السابقة',next:'التالية',speak:'نطق',edit:'تعديل',
   srcLbl:'مصدر الأسئلة',srcAll:'كل الكلمات',srcRev:'كلمات المراجعة',srcFav:'المفضلة',srcLearned:'المحفوظة',dir1:'إنجليزي ← عربي',dir2:'عربي ← إنجليزي',qWhat:'ما معنى هذه الكلمة؟',qWhich:'أي كلمة تعني:',score:(c,n)=>`النتيجة: ${c} / ${n}`,right:'إجابة صحيحة!',wrong:'إجابة خاطئة — أُضيفت إلى المراجعة.',nextQ:'السؤال التالي',fillQ:'اختر الكلمة المناسبة لإكمال الجملة:',noWords:'لا توجد كلمات في هذا المصدر بعد.',
   stTitle:'بطاقات الحفظ',stHint:'اضغط على البطاقة لإظهار المعنى',know:'أعرفها ✓',notYet:'لم أحفظها بعد',stDone:'أنهيت هذه المجموعة!',stFrom:'المجموعة',onlyNew:'غير المحفوظة فقط',
-  revTitle:'الكلمات التي تحتاج إلى مراجعة',revEmpty:'لا توجد كلمات للمراجعة. أخطاؤك في الاختبارات تظهر هنا تلقائيًا.',revStart:'ابدأ اختبار المراجعة',wrongN:n=>`أخطأت ${n} مرة`,remove:'إزالة',revHow:'تحذف الكلمة من المراجعة بعد إجابتين صحيحتين متتاليتين عليها.',
-  progTitle:'تقدّمي',pLearned:'كلمة محفوظة',pFav:'في المفضلة',pRev:'للمراجعة',pAcc:'دقة الاختبارات',byLevel:'حسب المستوى',backup:'نسخة احتياطية',copy:'نسخ',restore:'استعادة من نص',saved:'تم الحفظ',syncOn:' تقدمك يحفظ في حسابك ويتزامن بين اجهزتك.',syncOff:'يحفظ تقدمك في هذا المتصفح بس. سجل دخولك عشان يتزامن بين كل اجهزتك.',copied:'تم النسخ',restored:'تمت الاستعادة',bad:'النص غير صالح',
+  revTitle:'الكلمات التي تحتاج إلى مراجعة',revEmpty:'لا توجد كلمات للمراجعة. أخطاؤك في الاختبارات تظهر هنا تلقائيًا.',revStart:'ابدأ اختبار المراجعة',wrongN:n=>`أخطأت ${n} مرة`,remove:'إزالة',revHow:'تُحذف الكلمة من المراجعة بعد إجابتين صحيحتين متتاليتين عليها.',
+  progTitle:'تقدّمي',pLearned:'كلمة محفوظة',pFav:'في المفضلة',pRev:'للمراجعة',pAcc:'دقة الاختبارات',byLevel:'حسب المستوى',backup:'نسخة احتياطية',copy:'نسخ',restore:'استعادة من نص',saved:'تم الحفظ',syncOn:'يُحفظ تقدمك في حسابك ويتزامن بين أجهزتك.',syncOff:'يُحفظ تقدمك في هذا المتصفح بس. سجّل دخولك عشان يتزامن بين كل أجهزتك.',copied:'تم النسخ',restored:'تمت الاستعادة',bad:'النص غير صالح',
   edTitle:'إضافة / تعديل كلمة',fW:'الكلمة',fPos:'نوع الكلمة',fLv:'المستوى',fAr:'المعنى بالعربية',fDef:'تعريف بالإنجليزية',fEx:'جملة مثال',fExAr:'ترجمة الجملة',save:'حفظ',cancel:'إلغاء',custom:'مضافة',loading:'جارٍ تحميل الكلمات…',reset:'إعادة ضبط التقدّم',resetQ:'اضغط مرة أخرى للتأكيد',markL:'علّمها محفوظة',markF:'المفضلة',markR:'للمراجعة',close:'إغلاق'},
  en:{title:'Kalimati 5000',sub:'The 5000 most common words from Oxford',tBrowse:'Words',tStudy:'Flashcards',tQuiz:'Meaning quiz',tFill:'Fill the gap',tReview:'Review',tProgress:'My progress',ph:'Search in English or Arabic… (e.g. went or يكتب)',addWord:'+ Add word',more:'Show more',lvNote:'Levels follow Oxford\'s official ratings: Oxford 3000 words run A1–B2, the extra Oxford 5000 words are B2–C1.',stX:'New words (5000 list)',fixed:'Invariable word: it has no other forms.',all:'All',allPos:'All parts of speech',allSt:'Any status',stL:'Learned',stN:'Not learned',stF:'Favorites',stR:'Needs review',allSets:'All sets',set:'Set',shown:(n,t)=>`${n} of ${t} words`,learned:'Learned',fav:'Favorite',rev:'Review',
+  listen:'Listen',listenW:'Listen to the word',listenS:'Listen to the sentence',speed:'Speech speed',byPos:'Pronunciation by part of speech:',noTts:'Your browser does not support speech. Try Chrome or Safari.',ttsErr:'Could not play the audio, please try again.',noEn:'No American English voice found on this device; using the closest available.',
   forms:'Word forms',verb:'Verb',noun:'Noun',adj:'Adjective',adv:'Adverb',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'Uncountable (no plural)',plo:'Used in plural form only',comp:'Comparative',sup:'Superlative',nong:'Not usually compared',ex:'Examples',related:'Related words in the list',defn:'Definition',prev:'Previous',next:'Next',speak:'Listen',edit:'Edit',
   srcLbl:'Question source',srcAll:'All words',srcRev:'Review words',srcFav:'Favorites',srcLearned:'Learned',dir1:'English → Arabic',dir2:'Arabic → English',qWhat:'What does this word mean?',qWhich:'Which word means:',score:(c,n)=>`Score: ${c} / ${n}`,right:'Correct!',wrong:'Wrong — added to your review list.',nextQ:'Next question',fillQ:'Choose the word that completes the sentence:',noWords:'No words in this source yet.',
   stTitle:'Flashcards',stHint:'Tap the card to show the meaning',know:'I know it ✓',notYet:'Not yet',stDone:'You finished this set!',stFrom:'Set',onlyNew:'Not learned only',
@@ -242,7 +257,7 @@ function filtered(){const q=F.q.toLowerCase(),nq=norm(F.q);let r=W.filter(w=>(!F
 function posLine(w){return w.pos.map(p=>posName(p[0])).join(' · ')}
 function cardHTML(w){return `<article class="wc${S.learned[w.id]?' learned':''}" data-id="${esc(w.id)}" tabindex="0">
  <div class="top2"><div class="hw en">${esc(w.w)}${w.sense?` <span class="ps">(${esc(w.sense)})</span>`:''}</div>
- <div class="acts"><button class="ib star${S.fav[w.id]?' on':''}" data-a="fav" aria-label="${t('fav')}" type="button">${S.fav[w.id]?'★':'☆'}</button><button class="ib done${S.learned[w.id]?' on':''}" data-a="learn" aria-label="${t('learned')}" type="button">✓</button></div></div>
+ <div class="acts">${spkBtn(sayW(w),t('listenW')+': '+w.w,'sm')}<button class="ib star${S.fav[w.id]?' on':''}" data-a="fav" aria-label="${t('fav')}" type="button">${S.fav[w.id]?'★':'☆'}</button><button class="ib done${S.learned[w.id]?' on':''}" data-a="learn" aria-label="${t('learned')}" type="button">✓</button></div></div>
  <div class="row"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(posLine(w))}</span>${w.custom?`<span class="lv">${t('custom')}</span>`:''}</div>
  <div class="ar">${esc(w.ar)}</div></article>`}
 function render(){if(!W.length)return;list=filtered();$('#count').textContent=t('shown')(list.length,W.length);
@@ -261,26 +276,70 @@ function formsHTML(w){const f=w.forms||{},o=[],tr=(a,b)=>`<tr><th>${a}</th><td>$
  if(f.adj)o.push(`<h3>${t('adj')}</h3><table class="forms">${f.adj.nongradable?`<tr><th>${t('comp')} / ${t('sup')}</th><td style="font-family:inherit;font-weight:500">${t('nong')}</td></tr>`:tr(t('comp'),f.adj.comp)+tr(t('sup'),f.adj.sup)}</table>`);
  if(f.adv)o.push(`<h3>${t('adv')}</h3><table class="forms">${tr(t('comp'),f.adv.comp)+tr(t('sup'),f.adv.sup)}</table>`);
  return `<div class="sec"><h3 style="font-size:15px;color:var(--ink)">${t('forms')}</h3>${o.length?o.join(''):`<p class="pill" style="margin:0">${t('fixed')}</p>`}</div>`}
-function exHTML(w){const b=(e,a)=>e?`<div class="exb"><div class="e">${esc(e)}</div><div class="a ar">${esc(a||'')}</div></div>`:'';return `<div class="sec"><h3>${t('ex')}</h3>${b(w.ex,w.exAr)}${b(w.ex2,w.ex2Ar)}</div>`}
+function exHTML(w){const b=(e,a)=>e?`<div class="exb"><div class="eh"><div class="e">${esc(e)}</div>${spkBtn(e,t('listenS'))}</div><div class="a ar">${esc(a||'')}</div></div>`:'';return `<div class="sec"><h3>${t('ex')}</h3>${b(w.ex,w.exAr)}${b(w.ex2,w.ex2Ar)}</div>`}
 function openWord(id,from){const w=M[id];if(!w)return;cur=id;if(from)nav=from.map(x=>x.id);if(!nav.includes(id))nav=[id];
  const i=nav.indexOf(id),rel=(w.rel||[]).map(r=>M[r]).filter(Boolean);
  $('#cardBox').innerHTML=`<button class="ib x" data-c="close" aria-label="${t('close')}" type="button">✕</button>
- <div class="chead"><div><h2 class="hw en">${esc(w.w)}</h2><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(w.pos.map(p=>p[0]+' ('+p[1]+')').join(', '))}</span>${w.sense?`<span class="ps">· ${esc(w.sense)}</span>`:''}</div></div></div>
- <p class="arM ar">${esc(w.ar)}</p><p class="def ltr"><b>${t('defn')}:</b> ${esc(w.def)}</p>
+ <div class="chead"><div><div class="hwrow"><h2 class="hw en">${esc(w.w)}</h2>${spkBtn(sayW(w),t('listenW'),'lg')}</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(w.pos.map(p=>p[0]+' ('+p[1]+')').join(', '))}</span>${w.sense?`<span class="ps">· ${esc(w.sense)}</span>`:''}</div></div></div>
+ <p class="arM ar">${esc(w.ar)}</p><p class="def ltr"><b>${t('defn')}:</b> ${esc(w.def)}</p>${pvHTML(w)}
  <div class="tools" style="margin-top:14px">
   <button class="tb star${S.fav[id]?' on':''}" data-c="fav" type="button">${S.fav[id]?'★':'☆'} ${t('markF')}</button>
   <button class="tb done${S.learned[id]?' on':''}" data-c="learn" type="button">✓ ${t('markL')}</button>
   <button class="tb rev${S.rev[id]?' on':''}" data-c="rev" type="button">↻ ${t('markR')}</button>
-  <button class="tb" data-c="say" type="button">🔊 ${t('speak')}</button>
-  <button class="tb" data-c="edit" type="button">✎ ${t('edit')}</button></div>
+  <button class="tb" data-c="edit" type="button">✎ ${t('edit')}</button>${spdHTML()}</div>
  ${formsHTML(w)}${exHTML(w)}
  ${rel.length?`<div class="sec"><h3>${t('related')}</h3><div class="rel">${rel.map(r=>`<button type="button" data-r="${esc(r.id)}">${esc(r.w)}</button>`).join('')}</div></div>`:''}
  <div class="nav2"><button class="btn alt" data-c="prev" type="button" ${i<=0?'disabled':''}>${lang==='ar'?'→':'←'} ${t('prev')}</button><span class="pill">${i+1} / ${nav.length}</span><button class="btn alt" data-c="next" type="button" ${i>=nav.length-1?'disabled':''}>${t('next')} ${lang==='ar'?'←':'→'}</button></div>`;
  $('#ov').hidden=false;document.body.style.overflow='hidden';const h='#w-'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#cardBox').querySelector('[data-c=close]').focus({preventScroll:true})}
 function closeWord(){$('#ov').hidden=true;document.body.style.overflow='';cur=null;if(location.hash.startsWith('#w-'))history.replaceState(null,'','#'+(lastView||'browse'));render()}
-function say(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* ---------- pronunciation (Web Speech API, American English) ---------- */
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,v:null,rate:1,btn:null,warned:false};
+try{const r=+localStorage.getItem('k5-rate');if([.75,1,1.25].includes(r))TTS.rate=r}catch(e){}
+function voiceScore(v){const n=v.name||'',l=(v.lang||'').replace('_','-');let s;
+ if(/^en-US$/i.test(l))s=100;else if(/^en\b/i.test(l))s=10;else return -1;
+ if(/natural|neural|online|enhanced|premium|wavenet|studio|siri/i.test(n))s+=40;
+ if(/Google US English/i.test(n))s+=35;
+ if(/\b(Ava|Jenny|Aria|Samantha|Allison|Susan|Evan|Nathan|Joelle|Zoe|Noelle|Tom|Andrew|Emma|Brian|Michelle|Guy|Christopher|Eric|Ana)\b/i.test(n))s+=15;
+ if(/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/i.test(n))s-=80;
+ return s+(v.localService===false?2:0)+(v.default?1:0)}
+function pickVoice(){if(!TTS.ok)return;let best=null,bs=-1;for(const v of speechSynthesis.getVoices()){const s=voiceScore(v);if(s>bs){bs=s;best=v}}TTS.v=bs>=10?best:null}
+if(TTS.ok){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){speechSynthesis.onvoiceschanged=pickVoice}}
+function spkOn(b){if(TTS.btn&&TTS.btn!==b)TTS.btn.classList.remove('on');TTS.btn=b;if(b)b.classList.add('on')}
+function speak(text,btn){
+ if(!TTS.ok){toast(t('noTts'));return}
+ const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();spkOn(null);
+ if(!TTS.v)pickVoice();
+ if(!TTS.v&&ss.getVoices().length&&!TTS.warned){TTS.warned=true;toast(t('noEn'))}
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(TTS.v){u.voice=TTS.v;u.lang=TTS.v.lang.replace('_','-')}
+ u.rate=TTS.rate;u.pitch=1;u.volume=1;
+ u.onstart=()=>spkOn(btn);
+ u.onend=()=>{if(TTS.btn===btn)spkOn(null)};
+ u.onerror=e=>{if(TTS.btn===btn)spkOn(null);if(e&&e.error&&!/interrupted|canceled/.test(e.error))toast(t('ttsErr'))};
+ ss.speak(u);if(ss.paused)ss.resume()}
+/* words whose sense is pronounced differently from the bare spelling: say an exact homophone */
+const SAYW={'tear':'tare','tear-eye':'tier','wind-turn':'wined','bass':'base','resume-cv':'résumé'};
+const sayW=w=>SAYW[w.id]||w.w;
+/* pronunciation changes with part of speech: short phrases make the TTS pick the right stress/vowel */
+const NV='record object project produce permit contract conduct increase decrease export import insult protest conflict contest progress survey transfer extract suspect upgrade update impact contrast attribute supplement estimate graduate advocate refund discount combat'.split(' ');
+const PRONV={present:[['noun','a present'],['verb','to present']],desert:[['noun','the desert'],['verb','to desert']],
+ use:[['noun','the use'],['verb','to use']],excuse:[['noun','an excuse'],['verb','to excuse']],abuse:[['noun','the abuse'],['verb','to abuse']],
+ house:[['noun','a house'],['verb','to house']],separate:[['adjective','separate rooms'],['verb','to separate']],
+ bow:[['verb','to bow'],['noun','a bow and arrow']],close:[['verb','to close']],'close-near':[['adjective','close to home']],
+ live:[['verb','to live']],'live-adj':[['adjective','live TV']],lead:[['verb','to lead']]};
+for(const id of NV)PRONV[id]=[['noun',(/^[aeiou]/.test(id)?'an ':'a ')+id],['verb','to '+id]];
+const spkBtn=(text,label,cls='')=>`<button class="spk ${cls}" type="button" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${SPK}</button>`;
+const spdHTML=()=>`<div class="spd" role="group" aria-label="${t('speed')}"><span>${t('speed')}</span>${[.75,1,1.25].map(r=>`<button type="button" data-rate="${r}" aria-pressed="${TTS.rate===r}">${r}x</button>`).join('')}</div>`;
+function pvHTML(w){const v=PRONV[w.id];if(!v||w.custom)return'';return `<div class="pv"><b>${t('byPos')}</b>${v.map(([p,x])=>`<button class="tb" type="button" data-say="${esc(x)}" aria-label="${esc(t('listen')+': '+x)}">${SPK.replace('<svg','<svg width="16" height="16"')} <span>${esc(posName(p))}: <i class="en">${esc(x)}</i></span></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-say]');
+ if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.say,b.classList.contains('spk')?b:null);return}
+ const r=e.target.closest('[data-rate]');
+ if(r){e.preventDefault();e.stopPropagation();TTS.rate=+r.dataset.rate;try{localStorage.setItem('k5-rate',TTS.rate)}catch(x){}
+  document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.rate===TTS.rate)))}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-say],[data-rate]'))e.stopPropagation()},true);
 $('#cardBox').onclick=e=>{const r=e.target.closest('[data-r]');if(r){openWord(r.dataset.r);return}const c=e.target.closest('[data-c]');if(!c)return;const a=c.dataset.c,i=nav.indexOf(cur);
- if(a==='close')closeWord();else if(a==='prev'&&i>0)openWord(nav[i-1]);else if(a==='next'&&i<nav.length-1)openWord(nav[i+1]);else if(a==='say')say(M[cur].w+'. '+M[cur].ex);else if(a==='edit')openEditor(cur);
+ if(a==='close')closeWord();else if(a==='prev'&&i>0)openWord(nav[i-1]);else if(a==='next'&&i<nav.length-1)openWord(nav[i+1]);else if(a==='edit')openEditor(cur);
  else{toggle(a,cur);openWord(cur)}};
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeWord()};
 document.addEventListener('keydown',e=>{if(!$('#ov2').hidden){if(e.key==='Escape')$('#ov2').hidden=true;return}if($('#ov').hidden)return;const i=nav.indexOf(cur);
@@ -322,7 +381,7 @@ function quizNew(){const p=pool(Q.src);Q.done=false;if(!p.length){Q.w=null;retur
 function quizDraw(){const w=Q.w,P=$('#quizP');
  const head=`<div class="bar"><div style="display:flex;gap:8px;flex-wrap:wrap">${srcSel('qSrc',Q.src)}<select class="sel" id="qDir"><option value="1" ${Q.dir==1?'selected':''}>${t('dir1')}</option><option value="2" ${Q.dir==2?'selected':''}>${t('dir2')}</option></select></div><span class="pill">${t('score')(Q.c,Q.n)}</span></div>`;
  if(!w){P.innerHTML=head+`<div class="empty">${t('noWords')}</div>`;bindQ();return}
- P.innerHTML=head+(Q.dir==1?`<p class="pill">${t('qWhat')}</p><div class="big en">${esc(w.w)}</div><span class="lv">${w.level}</span> <span class="ps">${esc(posLine(w))}</span>`:`<p class="pill">${t('qWhich')}</p><div class="big ar" style="font-size:clamp(30px,5vw,44px)">${esc(w.ar)}</div><span class="ps">${esc(posLine(w))}</span>`)+
+ P.innerHTML=head+(Q.dir==1?`<p class="pill">${t('qWhat')}</p><div class="hwrow" style="justify-content:center"><div class="big en">${esc(w.w)}</div>${spkBtn(sayW(w),t('listenW'),'lg')}</div><span class="lv">${w.level}</span> <span class="ps">${esc(posLine(w))}</span>`:`<p class="pill">${t('qWhich')}</p><div class="big ar" style="font-size:clamp(30px,5vw,44px)">${esc(w.ar)}</div><span class="ps">${esc(posLine(w))}</span>`)+
  `<div class="opts">${Q.opts.map((o,i)=>`<button class="opt ${Q.dir==1?'ar':'en'}" data-i="${i}" type="button">${esc(Q.dir==1?o.ar:o.w)}</button>`).join('')}</div><div id="qFb"></div>`;bindQ()}
 function bindQ(){$('#qSrc').onchange=e=>{Q.src=e.target.value;quizNew()};$('#qDir').onchange=e=>{Q.dir=+e.target.value;quizDraw()};
  $('#quizP').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(Q.done)return;Q.done=true;const o=Q.opts[+b.dataset.i],ok=o.id===Q.w.id;Q.n++;if(ok)Q.c++;grade(Q.w.id,ok);
@@ -356,11 +415,11 @@ function studyNew(){const [l,n]=SC.set.split('-');SC.items=W.filter(w=>w.level==
 function studyDraw(){const P=$('#studyP');let so='';for(const l of LV){const n=Math.max(...W.filter(w=>w.level===l).map(w=>w.set||0));for(let i=1;i<=n;i++){const it=W.filter(w=>w.level===l&&w.set===i);const d=it.filter(w=>S.learned[w.id]).length;so+=`<option value="${l}-${i}" ${SC.set===l+'-'+i?'selected':''}>${l} · ${t('set')} ${i} (${d}/${it.length})</option>`}}
  const head=`<div class="bar"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="sel" id="sSet">${so}</select><label class="pill" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sNew" ${SC.onlyNew?'checked':''}> ${t('onlyNew')}</label></div><span class="pill">${Math.min(SC.i+1,SC.items.length)} / ${SC.items.length}</span></div>`;
  const w=SC.items[SC.i];
- P.innerHTML=head+(w?`<div class="flip" id="flip" tabindex="0" role="button"><div class="big en">${esc(w.w)}</div><span class="ps">${esc(posLine(w))} · ${w.level}</span>
-  ${SC.show?`<p class="arM ar" style="font-size:26px;margin:14px 0 4px">${esc(w.ar)}</p><p class="ltr" style="margin:4px 0;font-family:Fraunces,serif;font-size:18px">${esc(w.ex)}</p><p class="ar pill">${esc(w.exAr)}</p>`:`<p class="pill" style="margin-top:16px">${t('stHint')}</p>`}</div>
-  <div class="row2"><button class="btn no" id="sNo" type="button">${t('notYet')}</button><button class="btn ok" id="sYes" type="button">${t('know')}</button><button class="btn alt" id="sOpen" type="button">ⓘ</button></div>`:`<div class="empty"><b>${t('stDone')}</b></div>`);
+ P.innerHTML=head+(w?`<div class="flip" id="flip" tabindex="0" role="button"><div class="hwrow"><div class="big en">${esc(w.w)}</div>${spkBtn(sayW(w),t('listenW'),'lg')}</div><span class="ps">${esc(posLine(w))} · ${w.level}</span>
+  ${SC.show?`<p class="arM ar" style="font-size:26px;margin:14px 0 4px">${esc(w.ar)}</p><p class="ltr" style="margin:4px 0;font-family:Fraunces,serif;font-size:18px">${esc(w.ex)} ${spkBtn(w.ex,t('listenS'),'sm')}</p><p class="ar pill">${esc(w.exAr)}</p>`:`<p class="pill" style="margin-top:16px">${t('stHint')}</p>`}</div>
+  <div class="row2" style="margin-bottom:6px">${spdHTML()}</div><div class="row2"><button class="btn no" id="sNo" type="button">${t('notYet')}</button><button class="btn ok" id="sYes" type="button">${t('know')}</button><button class="btn alt" id="sOpen" type="button">ⓘ</button></div>`:`<div class="empty"><b>${t('stDone')}</b></div>`);
  $('#sSet').onchange=e=>{SC.set=e.target.value;studyNew()};$('#sNew').onchange=e=>{SC.onlyNew=e.target.checked;studyNew()};
- if(w){$('#flip').onclick=()=>{SC.show=!SC.show;studyDraw();if(SC.show)say(w.w)};$('#flip').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#flip').click()}};
+ if(w){$('#flip').onclick=()=>{SC.show=!SC.show;studyDraw()};$('#flip').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#flip').click()}};
   $('#sYes').onclick=()=>{S.learned[w.id]=Date.now();persist();SC.i++;SC.show=false;studyDraw()};
   $('#sNo').onclick=()=>{S.rev[w.id]=S.rev[w.id]||{n:0,s:0};delete S.learned[w.id];persist();SC.i++;SC.show=false;studyDraw()};
   $('#sOpen').onclick=()=>openWord(w.id,SC.items)}}
