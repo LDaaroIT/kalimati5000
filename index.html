@@ -96,6 +96,8 @@ select.sel{border:1px solid var(--line);background:var(--card);color:var(--ink);
   <select class="sel" id="posF" aria-label="POS"></select>
   <select class="sel" id="stF" aria-label="status"></select>
   <select class="sel" id="setF" aria-label="set"></select>
+  <select class="sel" id="sortF" aria-label="sort"></select>
+  <button class="chip" id="shufBtn" type="button" hidden></button>
   <button class="chip" id="addBtn" type="button" data-t="addWord">+ إضافة كلمة</button>
  </div>
  <p class="meta" id="count"></p>
@@ -207,7 +209,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LV=['A1','A2','B1','B2','C1'];
 const POS_AR={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف/حال',preposition:'حرف جر',conjunction:'أداة ربط',pronoun:'ضمير',determiner:'محدد',exclamation:'تعجب',number:'عدد','modal verb':'فعل ناقص (modal)','auxiliary verb':'فعل مساعد',article:'أداة','infinitive marker':'علامة المصدر'};
 const T={
- ar:{title:'كلماتي 5000',sub:'أشهر 5000 كلمة من Oxford',tBrowse:'الكلمات',tStudy:'بطاقات الحفظ',tQuiz:'اختبار المعنى',tFill:'أكمل الفراغ',tReview:'المراجعة',tProgress:'تقدمي',ph:'ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)',addWord:'+ إضافة كلمة',more:'عرض المزيد',lvNote:'المستويات حسب تصنيف أكسفورد الرسمي: كلمات Oxford 3000 من A1 إلى B2، والكلمات الإضافية في Oxford 5000 من B2 إلى C1.',stX:'الكلمات الجديدة (5000)',fixed:'كلمة ثابتة: لا تتغير صيغتها.',all:'الكل',allPos:'كل الأنواع',allSt:'كل الحالات',stL:'محفوظة',stN:'غير محفوظة',stF:'المفضلة',stR:'تحتاج مراجعة',allSets:'كل المجموعات',set:'مجموعة',shown:(n,t)=>`${n} كلمة من ${t}`,learned:'محفوظة',fav:'مفضلة',rev:'للمراجعة',
+ ar:{title:'كلماتي 5000',sub:'أشهر 5000 كلمة من Oxford',tBrowse:'الكلمات',tStudy:'بطاقات الحفظ',tQuiz:'اختبار المعنى',tFill:'أكمل الفراغ',tReview:'المراجعة',tProgress:'تقدمي',ph:'ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)',addWord:'+ إضافة كلمة',more:'عرض المزيد',lvNote:'المستويات حسب تصنيف أكسفورد الرسمي: كلمات Oxford 3000 من A1 إلى B2، والكلمات الإضافية في Oxford 5000 من B2 إلى C1.',stX:'الكلمات الجديدة (5000)',fixed:'كلمة ثابتة: لا تتغير صيغتها.',all:'الكل',allPos:'كل الأنواع',allSt:'كل الحالات',stL:'محفوظة',stN:'غير محفوظة',stF:'المفضلة',stR:'تحتاج مراجعة',allSets:'كل المجموعات',sortAZ:'الترتيب: أبجدي A–Z',sortZA:'الترتيب: عكسي Z–A',sortRnd:'الترتيب: عشوائي',reshuffle:'↻ اخلط من جديد',set:'مجموعة',shown:(n,t)=>`${n} كلمة من ${t}`,learned:'محفوظة',fav:'مفضلة',rev:'للمراجعة',
   voice:'الصوت',voiceAuto:'تلقائي (أفضل صوت متوفر)',voiceTest:'جرب الصوت',voiceHint:'إذا الصوت مو واضح، اختر صوت ثاني. الأصوات اللي فيها Google أو Natural أو Enhanced غالبًا أوضح.',noVoices:'ما فيه أصوات إنجليزية في هذا الجهاز.',pron:'النطق',meaningH:'المعنى',formsNote:'اسم علم: يبدأ بحرف كبير، وما له جمع مستخدم.',bkFile:'تنزيل ملف النسخة',bkLoad:'استيراد من ملف',bkHow:'تقدر تنقل تقدمك لجهاز ثاني بتسجيل الدخول بنفس الحساب، أو بتنزيل ملف النسخة وفتحه من الجهاز الثاني.',undo:'رجعنا النسخة اللي قبل.',undoBtn:'تراجع عن آخر استعادة',roundDone:'خلصت كل كلمات هذا المصدر في هذي الجولة، بنبدأ جولة جديدة.',
   listen:'استمع',listenW:'استمع للكلمة',listenS:'استمع للجملة',speed:'سرعة النطق',byPos:'النطق حسب نوع الكلمة:',noTts:'متصفحك ما يدعم النطق الصوتي، جرب متصفح ثاني مثل Chrome أو Safari.',ttsErr:'ما قدرنا نشغل الصوت، جرب مرة ثانية.',noEn:'ما لقينا صوت إنجليزي أمريكي في جهازك، بنستخدم الصوت المتوفر.',
   forms:'التصريفات',verb:'الفعل',noun:'الاسم',adj:'الصفة',adv:'الظرف',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'غير معدود (لا جمع له)',plo:'يستخدم بصيغة الجمع فقط',comp:'Comparative',sup:'Superlative',nong:'لا تستخدم عادة للمقارنة',ex:'أمثلة',related:'كلمات مشتقة من القائمة',defn:'التعريف',prev:'السابقة',next:'التالية',speak:'نطق',edit:'تعديل',
@@ -216,7 +218,7 @@ const T={
   revTitle:'الكلمات التي تحتاج إلى مراجعة',revEmpty:'لا توجد كلمات للمراجعة. أخطاؤك في الاختبارات تظهر هنا تلقائيًا.',revStart:'ابدأ اختبار المراجعة',wrongN:n=>`أخطأت ${n} مرة`,remove:'إزالة',revHow:'تحذف الكلمة من المراجعة بعد إجابتين صحيحتين متتاليتين عليها.',
   progTitle:'تقدمي',pLearned:'كلمة محفوظة',pFav:'في المفضلة',pRev:'للمراجعة',pAcc:'دقة الاختبارات',byLevel:'حسب المستوى',backup:'نسخة احتياطية',copy:'نسخ',restore:'استعادة من نص',saved:'تم الحفظ',syncOn:'يحفظ تقدمك في حسابك ويتزامن بين أجهزتك.',syncOff:'يحفظ تقدمك في هذا المتصفح بس. سجل دخولك عشان يتزامن بين كل أجهزتك.',copied:'تم النسخ',restored:'تمت الاستعادة',bad:'النص غير صالح',
   edTitle:'إضافة / تعديل كلمة',fW:'الكلمة',fPos:'نوع الكلمة',fLv:'المستوى',fAr:'المعنى بالعربية',fDef:'تعريف بالإنجليزية',fEx:'جملة مثال',fExAr:'ترجمة الجملة',save:'حفظ',cancel:'إلغاء',custom:'مضافة',loading:'جارٍ تحميل الكلمات…',reset:'إعادة ضبط التقدم',resetQ:'اضغط مرة أخرى للتأكيد',markL:'حفظتها',markF:'المفضلة',markR:'راجعها',close:'إغلاق'},
- en:{title:'Kalimati 5000',sub:'The 5000 most common words from Oxford',tBrowse:'Words',tStudy:'Flashcards',tQuiz:'Meaning quiz',tFill:'Fill the gap',tReview:'Review',tProgress:'My progress',ph:'Search in English or Arabic… (e.g. went or يكتب)',addWord:'+ Add word',more:'Show more',lvNote:'Levels follow Oxford\'s official ratings: Oxford 3000 words run A1–B2, the extra Oxford 5000 words are B2–C1.',stX:'New words (5000 list)',fixed:'Invariable word: it has no other forms.',all:'All',allPos:'All parts of speech',allSt:'Any status',stL:'Learned',stN:'Not learned',stF:'Favorites',stR:'Needs review',allSets:'All sets',set:'Set',shown:(n,t)=>`${n} of ${t} words`,learned:'Learned',fav:'Favorite',rev:'Review',
+ en:{title:'Kalimati 5000',sub:'The 5000 most common words from Oxford',tBrowse:'Words',tStudy:'Flashcards',tQuiz:'Meaning quiz',tFill:'Fill the gap',tReview:'Review',tProgress:'My progress',ph:'Search in English or Arabic… (e.g. went or يكتب)',addWord:'+ Add word',more:'Show more',lvNote:'Levels follow Oxford\'s official ratings: Oxford 3000 words run A1–B2, the extra Oxford 5000 words are B2–C1.',stX:'New words (5000 list)',fixed:'Invariable word: it has no other forms.',all:'All',allPos:'All parts of speech',allSt:'Any status',stL:'Learned',stN:'Not learned',stF:'Favorites',stR:'Needs review',allSets:'All sets',sortAZ:'Order: A–Z',sortZA:'Order: Z–A',sortRnd:'Order: random',reshuffle:'↻ Shuffle again',set:'Set',shown:(n,t)=>`${n} of ${t} words`,learned:'Learned',fav:'Favorite',rev:'Review',
   voice:'Voice',voiceAuto:'Automatic (best available)',voiceTest:'Test voice',voiceHint:'If the voice is unclear, pick another. Voices named Google, Natural or Enhanced are usually clearer.',noVoices:'No English voices on this device.',pron:'Pronunciation',meaningH:'Meaning',formsNote:'Proper noun: starts with a capital letter and has no plural in normal use.',bkFile:'Download backup file',bkLoad:'Import from file',bkHow:'Move your progress to another device by signing in with the same account, or by downloading the backup file and opening it on the other device.',undo:'Previous progress restored.',undoBtn:'Undo last restore',roundDone:'You have seen every word in this source this round. Starting a new round.',
   listen:'Listen',listenW:'Listen to the word',listenS:'Listen to the sentence',speed:'Speech speed',byPos:'Pronunciation by part of speech:',noTts:'Your browser does not support speech. Try Chrome or Safari.',ttsErr:'Could not play the audio, please try again.',noEn:'No American English voice found on this device; using the closest available.',
   forms:'Word forms',verb:'Verb',noun:'Noun',adj:'Adjective',adv:'Adverb',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'Uncountable (no plural)',plo:'Used in plural form only',comp:'Comparative',sup:'Superlative',nong:'Not usually compared',ex:'Examples',related:'Related words in the list',defn:'Definition',prev:'Previous',next:'Next',speak:'Listen',edit:'Edit',
@@ -262,7 +264,12 @@ $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('
 const posName=p=>lang==='ar'?(POS_AR[p]||p):p;
 
 /* ---------- browse ---------- */
-const F={lv:'',pos:'',st:'',set:'',q:''};let limit=60,list=[];
+const F={lv:'',pos:'',st:'',set:'',q:'',sort:'az'};let limit=60,list=[];
+/* Display order only: the word data is never reordered. Random order comes from a saved seed, so it stays the same until "shuffle again". */
+let RSEED='',RK=new Map();try{const v=localStorage.getItem('k5-sort');if(v==='za'||v==='rnd')F.sort=v;RSEED=localStorage.getItem('k5-rseed')||''}catch(e){}
+function reseed(){RSEED=Date.now().toString(36)+Math.random().toString(36).slice(2,8);RK=new Map();try{localStorage.setItem('k5-rseed',RSEED)}catch(e){}}
+if(!RSEED)reseed();
+function rk(id){let v=RK.get(id);if(v===undefined){let h=2166136261;const k=RSEED+'|'+id;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}v=h>>>0;RK.set(id,v)}return v}
 function buildFilters(){
  $('#lvF').innerHTML=['',...LV].map(l=>`<button class="chip" type="button" data-l="${l}" aria-pressed="${F.lv===l}">${l||t('all')}</button>`).join('');
  const ps=[...new Set(W.flatMap(w=>w.pos.map(p=>p[0])))];
@@ -270,15 +277,21 @@ function buildFilters(){
  $('#stF').innerHTML=[['',t('allSt')],['L',t('stL')],['N',t('stN')],['F',t('stF')],['R',t('stR')],['X',t('stX')]].map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#stF').value=F.st;
  let so=`<option value="">${t('allSets')}</option>`;for(const l of LV){const n=Math.max(...W.filter(w=>w.level===l).map(w=>w.set||0));for(let i=1;i<=n;i++)so+=`<option value="${l}-${i}">${l} · ${t('set')} ${i}</option>`}
  $('#setF').innerHTML=so;$('#setF').value=F.set;
+ $('#sortF').innerHTML=[['az',t('sortAZ')],['za',t('sortZA')],['rnd',t('sortRnd')]].map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#sortF').value=F.sort;
+ $('#shufBtn').textContent=t('reshuffle');$('#shufBtn').hidden=F.sort!=='rnd';
 }
 $('#lvF').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;F.lv=b.dataset.l;F.set='';buildFilters();limit=60;render()};
 $('#posF').onchange=e=>{F.pos=e.target.value;limit=60;render()};
+$('#sortF').onchange=e=>{F.sort=e.target.value;try{localStorage.setItem('k5-sort',F.sort)}catch(x){}$('#shufBtn').hidden=F.sort!=='rnd';limit=60;render()};
+$('#shufBtn').onclick=()=>{reseed();limit=60;render();$('#grid').scrollIntoView({block:'nearest'})};
 $('#stF').onchange=e=>{F.st=e.target.value;limit=60;render()};
 $('#setF').onchange=e=>{F.set=e.target.value;if(F.set)F.lv=F.set.split('-')[0];buildFilters();limit=60;render()};
 let qT;$('#q').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value.trim();limit=60;if(location.hash!=='#browse'&&!location.hash.startsWith('#w-'))location.hash='browse';render()},120)};
 function filtered(){const q=F.q.toLowerCase(),nq=norm(F.q);let r=W.filter(w=>(!F.lv||w.level===F.lv)&&(!F.pos||w.pos.some(p=>p[0]===F.pos))&&
  (!F.set||(w.level+'-'+w.set)===F.set)&&(!F.st||(F.st==='L'?S.learned[w.id]:F.st==='N'?!S.learned[w.id]:F.st==='F'?S.fav[w.id]:F.st==='X'?w.new5k:S.rev[w.id])));
  if(q){r=r.map(w=>[w,w.k1===q?0:w.k1.startsWith(q)?1:(' '+w.k2+' ').includes(' '+nq+' ')?2:w.k4.includes(nq)?2:w.k1.includes(q)?3:w.k2.includes(nq)?4:w.k3.includes(nq)?5:9]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]||a[0].w.length-b[0].w.length).map(x=>x[0])}
+ else if(F.sort==='za')r.sort((a,b)=>b.w.localeCompare(a.w,'en',{sensitivity:'base'})||(a.id<b.id?1:-1));
+ else if(F.sort==='rnd')r.sort((a,b)=>rk(a.id)-rk(b.id)||(a.id<b.id?-1:1));
  return r}
 function posLine(w){return w.pos.map(p=>posName(p[0])).join(' · ')}
 function cardHTML(w){return `<article class="wc${S.learned[w.id]?' learned':''}" data-id="${esc(w.id)}" tabindex="0">
