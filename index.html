@@ -337,8 +337,11 @@ function voiceScore(v){const n=(v.name||'')+' '+(v.voiceURI||''),l=(v.lang||'').
  if(/\b(Ava|Jenny|Aria|Samantha|Allison|Susan|Evan|Nathan|Joelle|Zoe|Noelle|Tom|Andrew|Emma|Brian|Michelle|Guy|Christopher|Eric|Ana|Zira)\b/i.test(n))s+=8;
  return s+(v.default?1:0)}
 const enVoices=()=>TTS.ok?speechSynthesis.getVoices().filter(v=>voiceScore(v)>=0).sort((a,b)=>voiceScore(b)-voiceScore(a)):[];
+try{if(!localStorage.getItem('k5-vmig')){localStorage.removeItem('k5-voice');localStorage.setItem('k5-vmig','1')}}catch(e){}
+function googleUS(vs){return vs.find(v=>/^Google US English$/i.test((v.name||'').trim()))||vs.find(v=>/Google/i.test(v.name||'')&&/^en-US$/i.test((v.lang||'').replace('_','-')))}
 function pickVoice(){if(!TTS.ok)return;const vs=speechSynthesis.getVoices();let want='';try{want=localStorage.getItem('k5-voice')||''}catch(e){}
  if(want){const m=vs.find(v=>v.voiceURI===want||v.name===want);if(m){TTS.v=m;return}}
+ const g=googleUS(vs);if(g){TTS.v=g;return}
  let best=null,bs=-1;for(const v of vs){const s=voiceScore(v);if(s>bs){bs=s;best=v}}TTS.v=bs>=20?best:null}
 if(TTS.ok){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',()=>{pickVoice();if(!$('#v-progress').hidden)voiceBox()})}catch(e){speechSynthesis.onvoiceschanged=pickVoice}}
 function voiceBox(){const b=$('#vBox');if(!b)return;if(!TTS.ok){b.innerHTML=`<p class="hint">${t('noTts')}</p>`;return}
