@@ -331,7 +331,7 @@ function voiceScore(v){const n=v.name||'',l=(v.lang||'').replace('_','-');let s;
  if(/natural|neural|online|enhanced|premium|wavenet|studio|siri/i.test(n))s+=40;
  if(/google/i.test(n+' '+(v.voiceURI||'')))return -1;
  if(/\b(Ava|Jenny|Aria|Samantha|Allison|Susan|Evan|Nathan|Joelle|Zoe|Noelle|Tom|Andrew|Emma|Brian|Michelle|Guy|Christopher|Eric|Ana)\b/i.test(n))s+=15;
- if(/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/i.test(n))s-=80;
+ if(/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/i.test(n))return -1;
  return s+(v.localService===false?2:0)+(v.default?1:0)}
 const enVoices=()=>TTS.ok?speechSynthesis.getVoices().filter(v=>voiceScore(v)>=0).sort((a,b)=>voiceScore(b)-voiceScore(a)):[];
 function pickVoice(){if(!TTS.ok)return;const vs=speechSynthesis.getVoices();let want='';try{want=localStorage.getItem('k5-voice')||''}catch(e){}
