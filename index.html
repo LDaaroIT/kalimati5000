@@ -56,6 +56,7 @@ nav.tabs .n:empty,nav.tabs .n[data-z]{display:none}
   </div>
   <nav class="tabs" id="tabs">
    <a href="#browse" data-v="browse" data-t="tBrowse">الكلمات</a>
+   <a href="#stories" data-v="stories" data-t="tStories">القصص</a>
    <a href="#study" data-v="study" data-t="tStudy">بطاقات الحفظ</a>
    <a href="#quiz" data-v="quiz" data-t="tQuiz">اختبار المعنى</a>
    <a href="#fill" data-v="fill" data-t="tFill">أكمل الفراغ</a>
@@ -140,6 +141,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <section class="view" id="v-quiz" hidden><div class="panel" id="quizP"></div></section>
 <section class="view" id="v-fill" hidden><div class="panel" id="fillP"></div></section>
 <section class="view" id="v-review" hidden><div class="panel" id="revP"></div></section>
+<section class="view" id="v-stories" hidden><div id="stP"></div></section>
 <section class="view" id="v-progress" hidden><div class="panel" id="progP"></div></section>
 </main>
 
@@ -201,6 +203,60 @@ form.ed input,form.ed select{border:1px solid var(--line);border-radius:10px;pad
 <div class="ov" id="ov" hidden><div class="card" id="cardBox" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="ov2" hidden><div class="card" id="edBox" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
+<style>
+/* ---------- stories (independent section) ---------- */
+.stHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stHead h2{margin:0;font-size:clamp(22px,2.8vw,28px);line-height:1.3}.stHead p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+.stLv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stLv button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:8px 6px;text-align:center;display:grid;gap:1px;min-height:58px}
+.stLv button b{font-size:15px;direction:ltr}.stLv button small{font-size:11.5px;color:var(--mute);line-height:1.35}
+.stLv button[aria-pressed=true]{border-color:var(--co);background:var(--coS)}.stLv button[aria-pressed=true] b{color:var(--co)}
+.stTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.stTools input{flex:1 1 220px;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:16px;background:var(--card);color:var(--ink);min-height:44px}
+.stCont{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-inline-start:3px solid var(--co);background:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;width:100%;text-align:start;color:var(--ink)}
+.stCont small{color:var(--mute);display:block;font-size:12.5px}.stCont b{font-size:15.5px}
+.stGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.stCard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;display:grid;gap:4px;box-shadow:var(--sh);text-align:start;color:var(--ink)}
+.stCard:hover{border-color:var(--co)}.stCard.read{border-inline-start:3px solid var(--ok)}
+.stCard h3{margin:0;font-size:17px;line-height:1.35;direction:ltr;text-align:left}.stCard .tAr{color:var(--mute);font-size:14.5px}
+.stMeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.stMeta .ok{color:var(--ok);font-weight:600}.stMeta .fv{color:var(--acc)}
+.stBack{border:0;background:none;color:var(--co);font-weight:600;padding:6px 0;min-height:40px;font-size:15px}
+.stTitle h2{margin:6px 0 0;font-size:clamp(24px,3.4vw,32px);line-height:1.25;direction:ltr;text-align:left}
+.stTitle .tAr{color:var(--mute);font-size:16px;margin-top:2px}
+.stBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.stBar .tb.on{border-color:var(--co);color:var(--co);background:var(--coS)}.stBar .tb.on.star{border-color:var(--acc);color:light-dark(#9a6a00,#f3c14d);background:light-dark(#fff7e3,#3a2f12)}
+.stText{margin-top:12px}
+.sp{padding:12px 0;border-bottom:1px solid var(--line)}.sp:last-child{border-bottom:0}
+.sp.now{background:var(--coS);border-radius:10px;padding-inline:10px}
+.sp .en{direction:ltr;text-align:left;font-size:clamp(17px,2.1vw,19px);line-height:1.85;margin:0}
+.sp .row{display:flex;gap:10px;align-items:flex-start;direction:ltr}.sp .row .en{flex:1}
+.sp .tr{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.8}
+.stText.noTr .tr{display:none}
+.tw{cursor:pointer;border-radius:4px}.tw:hover{background:var(--soft)}
+.tw.k{color:var(--co);font-weight:600;text-decoration:underline dotted;text-underline-offset:4px}
+.stSec{margin-top:26px}.stSec>h3{font-size:15px;margin:0 0 10px}
+.vGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.vItem{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);text-align:start;color:var(--ink);display:grid;gap:2px;cursor:pointer}
+.vItem:hover{border-color:var(--co)}.vItem b{direction:ltr;text-align:left;font-size:15.5px}.vItem span{font-size:14px;color:var(--mute)}
+.vItem .lvRow{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ok)}
+.phr{display:grid;gap:8px}.phr div{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.phr .e{direction:ltr;font-weight:600;flex:1;text-align:left}.phr .a{color:var(--mute);font-size:14.5px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.sq p{margin:0 0 4px;font-weight:600;direction:ltr;text-align:left}.sq .qa{color:var(--mute);font-size:14px;font-weight:400;margin-bottom:8px}
+.sq .opts{margin-top:8px}
+.stDone{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:rgba(10,14,32,.45);display:flex;align-items:flex-end;justify-content:center;z-index:25}
+.sheet[hidden]{display:none}
+.sheetBox{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:85vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18);position:relative}
+@media(min-width:700px){.sheet{align-items:center}.sheetBox{border-radius:18px}}
+.sheetBox .hw{font-size:26px;margin:0;direction:ltr}
+.sheetBox .x{position:absolute;top:12px;inset-inline-end:12px}
+.sheetBox .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.sheetBox .fgrid{margin-top:12px}
+@media(max-width:640px){.stLv{grid-template-columns:repeat(3,minmax(0,1fr))}.stGrid{grid-template-columns:1fr}.vGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vItem{padding:7px 10px}.vItem span{font-size:13px}}
+</style>
+<div class="sheet" id="sheet" hidden><div class="sheetBox" id="sheetBox" role="dialog" aria-modal="true"></div></div>
 
 <script>
 {
@@ -506,11 +562,116 @@ function progDraw(){const tot=base.length,n=base.filter(w=>S.learned[w.id]).leng
  voiceBox();
  $('#bkX').onclick=e=>{if(!resetArm){resetArm=true;e.target.textContent=t('resetQ');setTimeout(()=>resetArm=false,4000);return}keepPrev();S=blank();persist();applyCustom();resetArm=false;progDraw()}}
 
+/* ---------- stories (independent section: own data file data/stories.json and own storage key k5-stories) ---------- */
+Object.assign(T.ar,{tStories:'القصص',stH:'القصص',stSub:'قصص قصيرة مبنية على كلمات الموقع، كل مستوى بقصصه',stAll:'الكل',stLvName:{A1:'مبتدئ',A2:'أساسي',B1:'متوسط',B2:'فوق المتوسط',C1:'متقدم'},
+ stCount:(r,n)=>`${r}/${n} مقروءة`,stTotal:(r,n)=>`قريت ${r} من ${n} قصة`,stSearch:'ابحث عن قصة…',stRandom:'🎲 قصة عشوائية',stFavOnly:'★ المفضلة',stNone:'ما فيه قصص تطابق البحث.',
+ stMin:n=>`⏱ ${n} د`,stRead:'✓ مقروءة',stQuizBest:(c,n)=>`الاختبار ${c}/${n}`,stCont:'كمل من آخر قصة',stBack:'كل القصص',stPlay:'استمع للقصة',stStop:'إيقاف',
+ stTr:'الترجمة',stFav:'مفضلة',stVocab:'الكلمات المهمة',stVocabHint:'كل كلمة هنا من قاعدة الكلمات ومن نفس مستوى القصة. اضغط أي كلمة في القصة عشان تشوف معناها.',stLevelOf:'من مستوى القصة',
+ stPhr:'عبارات مفيدة',stQuiz:'اختبار قصير',stScore:(c,n)=>`نتيجتك ${c} من ${n}`,stRetry:'أعد الاختبار',stMark:'✓ خلصت القصة',stMarked:'✓ مقروءة',stNext:'القصة الجاية',
+ stNotIn:'هذي الكلمة مو من قائمة الـ5000.',stOpen:'افتح صفحة الكلمة',stLoadErr:'ما قدرنا نحمل القصص. تأكد من الاتصال وحدث الصفحة.',stLoading:'جاري تحميل القصص…',stLocal:'تقدم القصص ينحفظ في هذا الجهاز.'});
+Object.assign(T.en,{tStories:'Stories',stH:'Stories',stSub:'Short stories built on the site\'s words, sorted by level',stAll:'All',stLvName:{A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Int.',C1:'Advanced'},
+ stCount:(r,n)=>`${r}/${n} read`,stTotal:(r,n)=>`You've read ${r} of ${n} stories`,stSearch:'Search stories…',stRandom:'🎲 Random story',stFavOnly:'★ Favorites',stNone:'No stories match.',
+ stMin:n=>`⏱ ${n} min`,stRead:'✓ Read',stQuizBest:(c,n)=>`Quiz ${c}/${n}`,stCont:'Continue your last story',stBack:'All stories',stPlay:'Listen to the story',stStop:'Stop',
+ stTr:'Translation',stFav:'Favorite',stVocab:'Key words',stVocabHint:'Every word here is from the word list and from the story\'s level. Tap any word in the story to see its meaning.',stLevelOf:'Story level',
+ stPhr:'Useful phrases',stQuiz:'Short quiz',stScore:(c,n)=>`You got ${c} of ${n}`,stRetry:'Try again',stMark:'✓ I finished this story',stMarked:'✓ Read',stNext:'Next story',
+ stNotIn:'This word is not in the 5000 list.',stOpen:'Open the word page',stLoadErr:'Could not load the stories. Check your connection and refresh.',stLoading:'Loading stories…',stLocal:'Story progress is saved on this device.'});
+const ST={list:null,loading:null,lv:'',q:'',favOnly:false,cur:null,qo:{},ans:{},tr:true,playing:false,forms:null};
+const SKEY='k5-stories';let SP={read:{},fav:{},quiz:{},last:''};
+try{const j=JSON.parse(localStorage.getItem(SKEY)||'null');if(j&&typeof j==='object')SP=Object.assign(SP,j)}catch(e){}
+try{ST.tr=localStorage.getItem('k5-st-tr')!=='0'}catch(e){}
+function spSave(){try{localStorage.setItem(SKEY,JSON.stringify(SP))}catch(e){}}
+const plainEn=s=>s.replace(/\{\{([^|}]+)\|[^}]+\}\}/g,'$1');
+const stWords=s=>s.paras.reduce((n,p)=>n+plainEn(p.en).split(/\s+/).filter(Boolean).length,0);
+const stMins=s=>Math.max(1,Math.round(stWords(s)/({A1:60,A2:75,B1:95,B2:115,C1:130}[s.level]||100)));
+function stLoad(){if(ST.list)return Promise.resolve(ST.list);if(ST.loading)return ST.loading;
+ ST.loading=fetch('data/stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{ST.list=(j.stories||[]).filter(s=>s&&s.id&&s.paras);return ST.list}).catch(e=>{ST.loading=null;throw e});return ST.loading}
+/* surface form -> word id, from the word list (headwords + stored forms); lower level wins */
+function stForms(){if(ST.forms)return ST.forms;const f={},ord={A1:1,A2:2,B1:3,B2:4,C1:5};
+ for(const w of W){const ks=new Set([w.w.toLowerCase()]);for(const v of Object.values(w.forms||{}))if(v&&typeof v==='object')for(const x of Object.values(v))if(typeof x==='string')x.split('/').forEach(y=>ks.add(y.trim().toLowerCase()));
+  for(const k of ks){if(!k)continue;const o=f[k];if(!o||(ord[w.level]||9)<(ord[M[o].level]||9))f[k]=w.id}}
+ return ST.forms=f}
+function stLookup(tok){const f=stForms();let k=tok.toLowerCase().replace(/[’']s$/,'').replace(/[’']/g,"'");return f[k]||f[k.replace(/'$/,'')]||null}
+function stTextHTML(en){let o='',last=0;const re=/\{\{([^|}]+)\|([^}]+)\}\}/g;let m;
+ const plain=txt=>esc(txt).replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g,x=>`<span class="tw" data-tw="${x}">${x}</span>`);
+ while((m=re.exec(en))){o+=plain(en.slice(last,m.index));o+=`<span class="tw k" data-tw="${esc(m[1])}" data-id="${esc(m[2])}">${esc(m[1])}</span>`;last=re.lastIndex}
+ return o+plain(en.slice(last))}
+function stLvCounts(){const c={};for(const l of LV){const a=ST.list.filter(s=>s.level===l);c[l]=[a.filter(s=>SP.read[s.id]).length,a.length]}return c}
+function stFiltered(){const q=norm(ST.q.trim());return ST.list.filter(s=>(!ST.lv||s.level===ST.lv)&&(!ST.favOnly||SP.fav[s.id])&&(!q||norm(s.title+' '+s.titleAr+' '+s.topic).includes(q)))}
+function stCardHTML(s){const b=SP.quiz[s.id];return `<div class="stCard${SP.read[s.id]?' read':''}" role="button" tabindex="0" data-st="${esc(s.id)}">
+ <div class="stMeta"><span class="lv">${s.level}</span><span>${t('stMin')(stMins(s))}</span>${SP.read[s.id]?`<span class="ok">${t('stRead')}</span>`:''}${SP.fav[s.id]?'<span class="fv">★</span>':''}${b!=null?`<span>${t('stQuizBest')(b,s.quiz.length)}</span>`:''}</div>
+ <h3>${esc(s.title)}</h3><div class="tAr ar">${esc(s.titleAr)}</div></div>`}
+function stHome(){const P=$('#stP');const c=stLvCounts(),all=ST.list.length,rd=ST.list.filter(s=>SP.read[s.id]).length,last=ST.list.find(s=>s.id===SP.last);const L=stFiltered();
+ P.innerHTML=`<div class="stHead"><div><h2>${t('stH')}</h2><p>${t('stSub')}</p></div><span class="pill">${t('stTotal')(rd,all)}</span></div>
+ ${last?`<button class="stCont" type="button" data-st="${esc(last.id)}"><span class="lv">${last.level}</span><span><small>${t('stCont')}</small><b class="en">${esc(last.title)}</b></span></button>`:''}
+ <div class="stLv" role="group"><button type="button" data-lv="" aria-pressed="${!ST.lv}"><b>${t('stAll')}</b><small>${t('stCount')(rd,all)}</small></button>${LV.map(l=>`<button type="button" data-lv="${l}" aria-pressed="${ST.lv===l}"><b>${l}</b><small>${t('stLvName')[l]}<br>${t('stCount')(c[l][0],c[l][1])}</small></button>`).join('')}</div>
+ <div class="stTools"><input id="stQ" type="search" autocomplete="off" placeholder="${t('stSearch')}" value="${esc(ST.q)}"><button class="chip" type="button" id="stFavB" aria-pressed="${ST.favOnly}">${t('stFavOnly')}</button><button class="chip" type="button" id="stRnd">${t('stRandom')}</button></div>
+ <div class="stGrid" id="stGrid">${L.length?L.map(stCardHTML).join(''):`<div class="empty">${t('stNone')}</div>`}</div><p class="note">${t('stLocal')}</p>`;
+ P.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{ST.lv=b.dataset.lv;stHome()});
+ const q=$('#stQ');q.oninput=()=>{ST.q=q.value;const L2=stFiltered();$('#stGrid').innerHTML=L2.length?L2.map(stCardHTML).join(''):`<div class="empty">${t('stNone')}</div>`};
+ $('#stFavB').onclick=()=>{ST.favOnly=!ST.favOnly;stHome()};
+ $('#stRnd').onclick=()=>{const pool=ST.list.filter(s=>!ST.lv||s.level===ST.lv),un=pool.filter(s=>!SP.read[s.id]&&s.id!==SP.last),from=un.length?un:pool.filter(s=>s.id!==SP.last);const p=(from.length?from:pool);if(p.length)location.hash='s-'+p[Math.random()*p.length|0].id}}
+function stStop(){if(ST.playing){try{speechSynthesis.cancel()}catch(e){}ST.playing=false}document.querySelectorAll('.sp.now').forEach(x=>x.classList.remove('now'));const b=$('#stPlay');if(b)b.innerHTML=`▶ ${t('stPlay')}`}
+/* reads the whole story with the site's own voice and speed (TTS.v / TTS.rate), one paragraph after another */
+function stPlay(s){if(ST.playing){stStop();return}if(!TTS.ok){toast(t('noTts'));return}
+ const ss=speechSynthesis;ss.cancel();spkOn(null);if(!TTS.v)pickVoice();ST.playing=true;$('#stPlay').innerHTML=`■ ${t('stStop')}`;
+ const ps=[...document.querySelectorAll('#stText .sp')];
+ s.paras.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(plainEn(p.en));u.lang='en-US';if(TTS.v){u.voice=TTS.v;u.lang=TTS.v.lang.replace('_','-')}u.rate=TTS.rate;
+  u.onstart=()=>{ps.forEach(x=>x.classList.remove('now'));ps[i]&&ps[i].classList.add('now')};
+  u.onend=()=>{if(i===s.paras.length-1)stStop()};u.onerror=e=>{if(e&&e.error&&!/interrupted|canceled/.test(e.error)){stStop();toast(t('ttsErr'))}};ss.speak(u)});
+ if(ss.paused)ss.resume()}
+function stQuizHTML(s){const o=ST.qo[s.id]||(ST.qo[s.id]=s.quiz.map(q=>shuf(q.o.map((x,i)=>i))));const a=ST.ans[s.id]||(ST.ans[s.id]={});const done=Object.keys(a).length===s.quiz.length;
+ const sc=s.quiz.filter((q,i)=>a[i]===q.a).length;
+ return s.quiz.map((q,i)=>`<div class="sq"><p>${i+1}. ${esc(q.q)}</p><div class="qa ar">${esc(q.qAr||'')}</div><div class="opts">${o[i].map(j=>{const cls=a[i]==null?'':j===q.a?' right':a[i]===j?' wrong':'';return `<button class="opt${cls} ${/[؀-ۿ]/.test(q.o[j])?'ar':'en'}" type="button" data-q="${i}" data-o="${j}" ${a[i]!=null?'disabled':''}>${esc(q.o[j])}</button>`}).join('')}</div></div>`).join('')
+  +(done?`<div class="fb"><b>${t('stScore')(sc,s.quiz.length)}</b> <button class="linkb" type="button" id="stRetry">${t('stRetry')}</button></div>`:'')}
+function stOpen(id){const s=ST.list.find(x=>x.id===id);if(!s){location.hash='stories';return}stStop();ST.cur=s;ST.rl=lang;SP.last=s.id;spSave();
+ const P=$('#stP'),i=ST.list.filter(x=>x.level===s.level).indexOf(s),same=ST.list.filter(x=>x.level===s.level),nx=same[(i+1)%same.length];
+ P.innerHTML=`<button class="stBack" type="button" id="stBackB">${lang==='ar'?'→':'←'} ${t('stBack')}</button>
+ <div class="stTitle"><div class="stMeta"><span class="lv">${s.level}</span><span>${t('stLvName')[s.level]}</span><span>· ${t('stMin')(stMins(s))}</span>${SP.read[s.id]?`<span class="ok">${t('stRead')}</span>`:''}</div><h2>${esc(s.title)}</h2><div class="tAr ar">${esc(s.titleAr)}</div></div>
+ <div class="stBar"><button class="tb" type="button" id="stPlay">▶ ${t('stPlay')}</button><button class="tb${ST.tr?' on':''}" type="button" id="stTrB" aria-pressed="${ST.tr}">${t('stTr')}</button><button class="tb star${SP.fav[s.id]?' on':''}" type="button" id="stFavS" aria-pressed="${!!SP.fav[s.id]}"><span class="ic">${SP.fav[s.id]?'★':'☆'}</span> ${t('stFav')}</button></div>
+ <div class="setrow">${spdHTML()}</div>
+ <div class="stText${ST.tr?'':' noTr'}" id="stText">${s.paras.map(p=>`<div class="sp"><div class="row"><p class="en">${stTextHTML(p.en)}</p>${spkBtn(plainEn(p.en),t('listenS'),'sm')}</div><p class="tr ar">${esc(p.ar)}</p></div>`).join('')}</div>
+ <div class="stSec"><h3>${t('stVocab')}</h3><p class="pill" style="margin:-4px 0 10px">${t('stVocabHint')}</p><div class="vGrid">${s.vocab.map(id=>M[id]).filter(Boolean).map(w=>`<button class="vItem" type="button" data-wid="${esc(w.id)}"><b>${esc(w.w)}</b><span class="ar">${esc(w.ar)}</span><span class="lvRow"><span class="lv">${w.level}</span>${w.level===s.level?t('stLevelOf'):''}${S.fav[w.id]?' <span class="fv" style="color:var(--acc)">★</span>':''}</span></button>`).join('')}</div></div>
+ <div class="stSec"><h3>${t('stPhr')}</h3><div class="phr">${s.phrases.map(p=>`<div><span class="e">${esc(p.en)}</span>${spkBtn(p.en,t('listen'),'sm')}<span class="a ar">${esc(p.ar)}</span></div>`).join('')}</div></div>
+ <div class="stSec"><h3>${t('stQuiz')}</h3><div id="stQz">${stQuizHTML(s)}</div></div>
+ <div class="stDone"><button class="btn${SP.read[s.id]?' alt':''}" type="button" id="stMarkB">${SP.read[s.id]?t('stMarked'):t('stMark')}</button>${nx&&nx!==s?`<button class="btn alt" type="button" data-st="${esc(nx.id)}">${t('stNext')} ${lang==='ar'?'←':'→'}</button>`:''}</div>`;
+ $('#stBackB').onclick=()=>{location.hash='stories'};
+ $('#stPlay').onclick=()=>stPlay(s);
+ $('#stTrB').onclick=e=>{ST.tr=!ST.tr;try{localStorage.setItem('k5-st-tr',ST.tr?'1':'0')}catch(x){}$('#stText').classList.toggle('noTr',!ST.tr);e.currentTarget.classList.toggle('on',ST.tr);e.currentTarget.setAttribute('aria-pressed',ST.tr)};
+ $('#stFavS').onclick=e=>{SP.fav[s.id]?delete SP.fav[s.id]:SP.fav[s.id]=1;spSave();const b=e.currentTarget,on=!!SP.fav[s.id];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.ic').textContent=on?'★':'☆'};
+ $('#stMarkB').onclick=e=>{SP.read[s.id]?delete SP.read[s.id]:SP.read[s.id]=Date.now();spSave();e.currentTarget.textContent=SP.read[s.id]?t('stMarked'):t('stMark');e.currentTarget.classList.toggle('alt',!!SP.read[s.id])};
+ bindStQuiz(s);window.scrollTo({top:0})}
+function bindStQuiz(s){const Z=$('#stQz');Z.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,a=ST.ans[s.id];if(a[i]!=null)return;a[i]=+b.dataset.o;
+  if(Object.keys(a).length===s.quiz.length){const sc=s.quiz.filter((q,k)=>a[k]===q.a).length;if(SP.quiz[s.id]==null||sc>SP.quiz[s.id]){SP.quiz[s.id]=sc;spSave()}}
+  Z.innerHTML=stQuizHTML(s);bindStQuiz(s)});
+ const r=$('#stRetry');if(r)r.onclick=()=>{ST.ans[s.id]={};ST.qo[s.id]=s.quiz.map(q=>shuf(q.o.map((x,i)=>i)));Z.innerHTML=stQuizHTML(s);bindStQuiz(s)}}
+/* word sheet: meaning, part of speech and forms from the word list; speak; favorite; open the word page */
+function stSheet(tok,id){const w=id&&M[id]?M[id]:M[stLookup(tok)];const B=$('#sheetBox');
+ if(!w){B.innerHTML=`<button class="ib x" type="button" data-sh="close" aria-label="${t('close')}">✕</button><div class="hwrow"><h2 class="hw en">${esc(tok)}</h2>${spkBtn(tok,t('listenW'),'lg')}</div><p class="pill">${t('stNotIn')}</p>`}
+ else B.innerHTML=`<button class="ib x" type="button" data-sh="close" aria-label="${t('close')}">✕</button>
+  <div class="hwrow"><h2 class="hw en">${esc(w.w)}</h2>${spkBtn(sayW(w),t('listenW'),'lg')}</div>
+  <div class="stMeta" style="margin-top:6px"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(w.pos.map(p=>posName(p[0])).join(' · '))}</span>${w.sense?`<span class="ps ltr">· ${esc(w.sense)}</span>`:''}</div>
+  <div class="meaning"><p class="arM ar" style="font-size:20px;font-weight:600;margin:0">${esc(w.ar)}</p>${w.def?`<p class="def ltr" style="color:var(--mute);margin:6px 0 0">${esc(w.def)}</p>`:''}</div>
+  ${formsHTML(w)}
+  <div class="acts2"><button class="tb star${S.fav[w.id]?' on':''}" type="button" data-sh="fav" data-id="${esc(w.id)}" aria-pressed="${!!S.fav[w.id]}"><span class="ic">${S.fav[w.id]?'★':'☆'}</span> ${t('markF')}</button><button class="tb" type="button" data-sh="open" data-id="${esc(w.id)}">${t('stOpen')}</button></div>`;
+ $('#sheet').hidden=false;B.querySelector('[data-sh=close]').focus({preventScroll:true})}
+function stSheetClose(){$('#sheet').hidden=true}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet'){stSheetClose();return}const b=e.target.closest('[data-sh]');if(!b)return;const a=b.dataset.sh;
+ if(a==='close')stSheetClose();else if(a==='fav'){toggle('fav',b.dataset.id);const on=!!S.fav[b.dataset.id];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.ic').textContent=on?'★':'☆'}
+ else if(a==='open'){stSheetClose();stStop();location.hash='w-'+b.dataset.id}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden){stSheetClose();e.stopPropagation()}},true);
+$('#stP').onclick=e=>{const tw=e.target.closest('.tw');if(tw){stSheet(tw.dataset.tw,tw.dataset.id);return}const v=e.target.closest('[data-wid]');if(v){stSheet('',v.dataset.wid);return}
+ const c=e.target.closest('[data-st]');if(c){location.hash='s-'+c.dataset.st}};
+$('#stP').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stCard')){e.preventDefault();location.hash='s-'+e.target.dataset.st}};
+function stRoute(h){const P=$('#stP');if(!ST.list){P.innerHTML=`<div class="empty">${t('stLoading')}</div>`;stLoad().then(()=>{const now=location.hash.slice(1);if(now==='stories'||now.startsWith('s-'))stRoute(now)}).catch(()=>{P.innerHTML=`<div class="empty">⚠ ${t('stLoadErr')}</div>`});return}
+ if(h.startsWith('s-')){if(!ST.cur||ST.cur.id!==h.slice(2)||!$('#stText')||ST.rl!==lang)stOpen(h.slice(2))}else{stStop();ST.cur=null;stHome()}}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!(h==='stories'||h.startsWith('s-')||h.startsWith('w-')))stStop()});
+
 /* ---------- routing ---------- */
 let lastView='browse';
 function route(){if(!W.length)return;const h=location.hash.slice(1)||'browse';
  if(h.startsWith('w-')){const id=h.slice(2);if(M[id]){if(cur!==id)openWord(id,list.some(w=>w.id===id)?list:null)}return}
  if(!$('#ov').hidden){$('#ov').hidden=true;document.body.style.overflow='';cur=null}
+ if(h==='stories'||h.startsWith('s-')){lastView=h;document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-stories');document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v==='stories'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#searchBox').hidden=true;stRoute(h);return}
  const v=['browse','study','quiz','fill','review','progress'].includes(h)?h:'browse';lastView=v;
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#searchBox').hidden=v!=='browse';
