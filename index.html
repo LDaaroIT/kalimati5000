@@ -396,9 +396,14 @@ function openWord(id,from){const w=M[id];if(!w)return;cur=id;if(from)nav=from.ma
  <div class="sec"><h3>${t('pron')}</h3><div class="setrow">${spdHTML()}</div>${pvHTML(w)?`<div style="margin-top:10px">${pvHTML(w)}</div>`:''}</div>
  ${exHTML(w)}${formsHTML(w)}
  ${rel.length?`<div class="sec"><h3>${t('related')}</h3><div class="rel">${rel.map(r=>`<button type="button" data-r="${esc(r.id)}">${esc(r.w)}</button>`).join('')}</div></div>`:''}
+ <div id="wStory"></div>
  <button class="linkb" data-c="edit" type="button">✎ ${t('edit')}</button>
  <div class="nav2"><button class="btn alt" data-c="prev" type="button" ${i<=0?'disabled':''}>${lang==='ar'?'→':'←'} ${t('prev')}</button><span class="pill">${i+1} / ${nav.length}</span><button class="btn alt" data-c="next" type="button" ${i>=nav.length-1?'disabled':''}>${t('next')} ${lang==='ar'?'←':'→'}</button></div>`;
- $('#ov').hidden=false;document.body.style.overflow='hidden';const h='#w-'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#cardBox').querySelector('[data-c=close]').focus({preventScroll:true})}
+ $('#ov').hidden=false;document.body.style.overflow='hidden';const h='#w-'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#cardBox').querySelector('[data-c=close]').focus({preventScroll:true});wStory(id)}
+/* the story where this word appears (highlighted key word first), loaded with the stories file */
+function wStory(id){if(typeof stLoad!=='function')return;stLoad().then(()=>{const box=$('#wStory');if(cur!==id||!box)return;const s=ST.list.find(x=>x.id===(ST.idx||{})[id]);if(!s)return;
+ box.innerHTML=`<div class="sec"><h3>${t('stIn')}</h3><button class="linkb" type="button" id="wStoryB"><span class="lv">${s.level}</span> ${esc(s.title)} <span class="ar">· ${esc(s.titleAr)}</span></button></div>`;
+ $('#wStoryB').onclick=()=>{location.hash='s-'+s.id}}).catch(()=>{})}
 function closeWord(){$('#ov').hidden=true;document.body.style.overflow='';cur=null;if(location.hash.startsWith('#w-'))history.replaceState(null,'','#'+(lastView||'browse'));render()}
 /* ---------- pronunciation (Web Speech API, American English) ---------- */
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -574,16 +579,16 @@ function progDraw(){const tot=base.length,n=base.filter(w=>S.learned[w.id]).leng
  $('#bkX').onclick=e=>{if(!resetArm){resetArm=true;e.target.textContent=t('resetQ');setTimeout(()=>resetArm=false,4000);return}keepPrev();S=blank();persist();applyCustom();resetArm=false;progDraw()}}
 
 /* ---------- stories (independent section: own data file data/stories.json and own storage key k5-stories) ---------- */
-Object.assign(T.ar,{tStories:'القصص',stH:'القصص',stSub:'قصص قصيرة مبنية على كلمات الموقع، كل مستوى بقصصه',stAll:'الكل',stLvName:{A1:'مبتدئ',A2:'أساسي',B1:'متوسط',B2:'فوق المتوسط',C1:'متقدم'},
+Object.assign(T.ar,{tStories:'القصص',stH:'القصص',stSub:'قصص قصيرة مبنية على كلمات الموقع، كل مستوى بقصصه',stCov:n=>`القصص فيها ${n} كلمة من قائمة الـ5000`,stIn:'تلقاها في قصة',stAll:'الكل',stLvName:{A1:'مبتدئ',A2:'أساسي',B1:'متوسط',B2:'فوق المتوسط',C1:'متقدم'},
  stCount:(r,n)=>`${r}/${n} مقروءة`,stTotal:(r,n)=>`قريت ${r} من ${n} قصة`,stSearch:'ابحث عن قصة…',stRandom:'🎲 قصة عشوائية',stFavOnly:'★ المفضلة',stNone:'ما فيه قصص تطابق البحث.',
  stMin:n=>`⏱ ${n} د`,stRead:'✓ مقروءة',stQuizBest:(c,n)=>`الاختبار ${c}/${n}`,stCont:'كمل من آخر قصة',stBack:'كل القصص',stPlay:'استمع للقصة',stStop:'إيقاف',
- stTr:'الترجمة',stFav:'مفضلة',stVocab:'الكلمات المهمة',stVocabHint:'كل كلمة هنا من قاعدة الكلمات ومن نفس مستوى القصة. اضغط أي كلمة في القصة عشان تشوف معناها.',stLevelOf:'من مستوى القصة',
+ stTr:'الترجمة',stFav:'مفضلة',stVocab:'الكلمات المهمة',stVocabHint:'كل كلمة هنا من قاعدة الكلمات. اضغط أي كلمة في القصة عشان تشوف معناها.',stLevelOf:'من مستوى القصة',
  stPhr:'عبارات مفيدة',stQuiz:'اختبار قصير',stScore:(c,n)=>`نتيجتك ${c} من ${n}`,stRetry:'أعد الاختبار',stMark:'✓ خلصت القصة',stMarked:'✓ مقروءة',stNext:'القصة الجاية',
  stNotIn:'هذي الكلمة مو من قائمة الـ5000.',stOpen:'افتح صفحة الكلمة',stLoadErr:'ما قدرنا نحمل القصص. تأكد من الاتصال وحدث الصفحة.',stLoading:'جاري تحميل القصص…',stLocal:'تقدم القصص ينحفظ في هذا الجهاز.'});
-Object.assign(T.en,{tStories:'Stories',stH:'Stories',stSub:'Short stories built on the site\'s words, sorted by level',stAll:'All',stLvName:{A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Int.',C1:'Advanced'},
+Object.assign(T.en,{tStories:'Stories',stH:'Stories',stSub:'Short stories built on the site\'s words, sorted by level',stCov:n=>`The stories use ${n} of the 5000 words`,stIn:'Read it in a story',stAll:'All',stLvName:{A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Int.',C1:'Advanced'},
  stCount:(r,n)=>`${r}/${n} read`,stTotal:(r,n)=>`You've read ${r} of ${n} stories`,stSearch:'Search stories…',stRandom:'🎲 Random story',stFavOnly:'★ Favorites',stNone:'No stories match.',
  stMin:n=>`⏱ ${n} min`,stRead:'✓ Read',stQuizBest:(c,n)=>`Quiz ${c}/${n}`,stCont:'Continue your last story',stBack:'All stories',stPlay:'Listen to the story',stStop:'Stop',
- stTr:'Translation',stFav:'Favorite',stVocab:'Key words',stVocabHint:'Every word here is from the word list and from the story\'s level. Tap any word in the story to see its meaning.',stLevelOf:'Story level',
+ stTr:'Translation',stFav:'Favorite',stVocab:'Key words',stVocabHint:'Every word here is from the word list. Tap any word in the story to see its meaning.',stLevelOf:'Story level',
  stPhr:'Useful phrases',stQuiz:'Short quiz',stScore:(c,n)=>`You got ${c} of ${n}`,stRetry:'Try again',stMark:'✓ I finished this story',stMarked:'✓ Read',stNext:'Next story',
  stNotIn:'This word is not in the 5000 list.',stOpen:'Open the word page',stLoadErr:'Could not load the stories. Check your connection and refresh.',stLoading:'Loading stories…',stLocal:'Story progress is saved on this device.'});
 const ST={list:null,loading:null,lv:'',q:'',favOnly:false,cur:null,qo:{},ans:{},tr:true,playing:false,forms:null};
@@ -595,10 +600,10 @@ const plainEn=s=>s.replace(/\{\{([^|}]+)\|[^}]+\}\}/g,'$1');
 const stWords=s=>s.paras.reduce((n,p)=>n+plainEn(p.en).split(/\s+/).filter(Boolean).length,0);
 const stMins=s=>Math.max(1,Math.round(stWords(s)/({A1:60,A2:75,B1:95,B2:115,C1:130}[s.level]||100)));
 function stLoad(){if(ST.list)return Promise.resolve(ST.list);if(ST.loading)return ST.loading;
- ST.loading=fetch('data/stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{ST.list=(j.stories||[]).filter(s=>s&&s.id&&s.paras);return ST.list}).catch(e=>{ST.loading=null;throw e});return ST.loading}
+ ST.loading=fetch('data/stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{ST.list=(j.stories||[]).filter(s=>s&&s.id&&s.paras);ST.idx=j.idx||{};return ST.list}).catch(e=>{ST.loading=null;throw e});return ST.loading}
 /* surface form -> word id, from the word list (headwords + stored forms); lower level wins */
 function stForms(){if(ST.forms)return ST.forms;const f={},ord={A1:1,A2:2,B1:3,B2:4,C1:5};
- for(const w of W){const ks=new Set([w.w.toLowerCase()]);for(const v of Object.values(w.forms||{}))if(v&&typeof v==='object')for(const x of Object.values(v))if(typeof x==='string')x.split('/').forEach(y=>ks.add(y.trim().toLowerCase()));
+ for(const w of W){const ks=new Set([w.w.toLowerCase()]);for(const v of Object.values(w.forms||{}))if(v&&typeof v==='object')for(const x of Object.values(v))if(typeof x==='string')x.split(/[\/()]/).forEach(y=>ks.add(y.trim().toLowerCase()));
   for(const k of ks){if(!k)continue;const o=f[k];if(!o||(ord[w.level]||9)<(ord[M[o].level]||9))f[k]=w.id}}
  return ST.forms=f}
 function stLookup(tok){const f=stForms();let k=tok.toLowerCase().replace(/[’']s$/,'').replace(/[’']/g,"'");return f[k]||f[k.replace(/'$/,'')]||null}
@@ -607,12 +612,12 @@ function stTextHTML(en){let o='',last=0;const re=/\{\{([^|}]+)\|([^}]+)\}\}/g;le
  while((m=re.exec(en))){o+=plain(en.slice(last,m.index));o+=`<span class="tw k" data-tw="${esc(m[1])}" data-id="${esc(m[2])}">${esc(m[1])}</span>`;last=re.lastIndex}
  return o+plain(en.slice(last))}
 function stLvCounts(){const c={};for(const l of LV){const a=ST.list.filter(s=>s.level===l);c[l]=[a.filter(s=>SP.read[s.id]).length,a.length]}return c}
-function stFiltered(){const q=norm(ST.q.trim());return ST.list.filter(s=>(!ST.lv||s.level===ST.lv)&&(!ST.favOnly||SP.fav[s.id])&&(!q||norm(s.title+' '+s.titleAr+' '+s.topic).includes(q)))}
+function stFiltered(){const q=norm(ST.q.trim());return ST.list.filter(s=>(!ST.lv||s.level===ST.lv)&&(!ST.favOnly||SP.fav[s.id])&&(!q||norm(s.title+' '+s.titleAr+' '+s.topic+' '+(s._v||(s._v=(s.vocab||[]).map(i=>M[i]?M[i].w:'').join(' ')))).includes(q)))}
 function stCardHTML(s){const b=SP.quiz[s.id];return `<div class="stCard${SP.read[s.id]?' read':''}" role="button" tabindex="0" data-st="${esc(s.id)}">
  <div class="stMeta"><span class="lv">${s.level}</span><span>${t('stMin')(stMins(s))}</span>${SP.read[s.id]?`<span class="ok">${t('stRead')}</span>`:''}${SP.fav[s.id]?'<span class="fv">★</span>':''}${b!=null?`<span>${t('stQuizBest')(b,s.quiz.length)}</span>`:''}</div>
  <h3>${esc(s.title)}</h3><div class="tAr ar">${esc(s.titleAr)}</div></div>`}
 function stHome(){const P=$('#stP');const c=stLvCounts(),all=ST.list.length,rd=ST.list.filter(s=>SP.read[s.id]).length,last=ST.list.find(s=>s.id===SP.last);const L=stFiltered();
- P.innerHTML=`<div class="stHead"><div><h2>${t('stH')}</h2><p>${t('stSub')}</p></div><span class="pill">${t('stTotal')(rd,all)}</span></div>
+ P.innerHTML=`<div class="stHead"><div><h2>${t('stH')}</h2><p>${t('stSub')}</p>${ST.idx&&Object.keys(ST.idx).length?`<p class="note" style="margin:4px 0 0">${t('stCov')(Object.keys(ST.idx).length)}</p>`:''}</div><span class="pill">${t('stTotal')(rd,all)}</span></div>
  ${last?`<button class="stCont" type="button" data-st="${esc(last.id)}"><span class="lv">${last.level}</span><span><small>${t('stCont')}</small><b class="en">${esc(last.title)}</b></span></button>`:''}
  <div class="stLv" role="group"><button type="button" data-lv="" aria-pressed="${!ST.lv}"><b>${t('stAll')}</b><small>${t('stCount')(rd,all)}</small></button>${LV.map(l=>`<button type="button" data-lv="${l}" aria-pressed="${ST.lv===l}"><b>${l}</b><small>${t('stLvName')[l]}<br>${t('stCount')(c[l][0],c[l][1])}</small></button>`).join('')}</div>
  <div class="stTools"><input id="stQ" type="search" autocomplete="off" placeholder="${t('stSearch')}" value="${esc(ST.q)}"><button class="chip" type="button" id="stFavB" aria-pressed="${ST.favOnly}">${t('stFavOnly')}</button><button class="chip" type="button" id="stRnd">${t('stRandom')}</button></div>
@@ -642,7 +647,7 @@ function stOpen(id){const s=ST.list.find(x=>x.id===id);if(!s){location.hash='sto
  <div class="setrow">${spdHTML()}</div>
  <div class="stText${ST.tr?'':' noTr'}" id="stText">${s.paras.map(p=>`<div class="sp"><div class="row"><p class="en">${stTextHTML(p.en)}</p>${spkBtn(plainEn(p.en),t('listenS'),'sm')}</div><p class="tr ar">${esc(p.ar)}</p></div>`).join('')}</div>
  <div class="stSec"><h3>${t('stVocab')}</h3><p class="pill" style="margin:-4px 0 10px">${t('stVocabHint')}</p><div class="vGrid">${s.vocab.map(id=>M[id]).filter(Boolean).map(w=>`<button class="vItem" type="button" data-wid="${esc(w.id)}"><b>${esc(w.w)}</b><span class="ar">${esc(w.ar)}</span><span class="lvRow"><span class="lv">${w.level}</span>${w.level===s.level?t('stLevelOf'):''}${S.fav[w.id]?' <span class="fv" style="color:var(--acc)">★</span>':''}</span></button>`).join('')}</div></div>
- <div class="stSec"><h3>${t('stPhr')}</h3><div class="phr">${s.phrases.map(p=>`<div><span class="e">${esc(p.en)}</span>${spkBtn(p.en,t('listen'),'sm')}<span class="a ar">${esc(p.ar)}</span></div>`).join('')}</div></div>
+ ${s.phrases&&s.phrases.length?`<div class="stSec"><h3>${t('stPhr')}</h3><div class="phr">${s.phrases.map(p=>`<div><span class="e">${esc(p.en)}</span>${spkBtn(p.en,t('listen'),'sm')}<span class="a ar">${esc(p.ar)}</span></div>`).join('')}</div></div>`:''}
  <div class="stSec"><h3>${t('stQuiz')}</h3><div id="stQz">${stQuizHTML(s)}</div></div>
  <div class="stDone"><button class="btn${SP.read[s.id]?' alt':''}" type="button" id="stMarkB">${SP.read[s.id]?t('stMarked'):t('stMark')}</button>${nx&&nx!==s?`<button class="btn alt" type="button" data-st="${esc(nx.id)}">${t('stNext')} ${lang==='ar'?'←':'→'}</button>`:''}</div>`;
  $('#stBackB').onclick=()=>{location.hash='stories'};
