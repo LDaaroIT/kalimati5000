@@ -75,17 +75,31 @@ main{padding:18px 0 64px}.view[hidden]{display:none}
 .chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
 select.sel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:40px;font-size:14.5px;max-width:100%}
 .meta{color:var(--mute);font-size:13.5px;margin:4px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.wc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;position:relative;box-shadow:var(--sh);transition:border-color .15s}
+.grid{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.2vw,14px)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:clamp(12px,1.2vw,16px);padding:clamp(13px,1.4vw,18px) clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:clamp(10px,1vw,13px);min-width:0;cursor:pointer;position:relative;transition:border-color .15s,background-color .15s}
 .wc:hover{border-color:color-mix(in srgb,var(--co) 45%,var(--line))}
-.wc .hw{font-size:19px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.wc .ar{font-size:16px;color:var(--ink);line-height:1.5}
-.wc .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.lv{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--coS);color:var(--co);direction:ltr;line-height:1.6}
+.wc:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.wc .hd{display:flex;align-items:flex-start;gap:10px}.wc .ttl{flex:1;min-width:0}
+.wc .hw{font-size:clamp(19px,.5vw + 17px,22px);font-weight:650;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}[dir=rtl] .wc .hw{text-align:right}
+.wc .sn{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;direction:ltr;unicode-bidi:isolate}[dir=rtl] .wc .sn{text-align:right}
+.wc .mt{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.lv{font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:2px 7px;background:var(--coS);color:var(--co);direction:ltr;line-height:1.5}
 .ps{font-size:12.5px;color:var(--mute)}
-.wc .top2{display:flex;align-items:center;gap:6px}.wc .top2 .hw{flex:1}[dir=rtl] .wc .hw{text-align:right}.wc .acts{display:flex;gap:2px;margin-inline-end:-6px}
-.ib{border:0;background:transparent;width:36px;height:36px;border-radius:9px;font-size:18px;line-height:1;color:var(--mute);display:grid;place-items:center}
-.ib:hover{background:var(--soft);color:var(--ink)}.ib.on.star{color:var(--acc)}.ib.on.done{color:#fff;background:var(--ok)}
-.wc.learned{border-inline-start:3px solid var(--ok)}
+.wc .tg{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--soft);color:var(--mute);line-height:1.5}
+.wc .lk{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--ok)}.wc .lk svg{width:13px;height:13px}
+.wc .acts{flex:none;display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+.wc .acts .spk,.ib{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer;line-height:1}
+.wc .acts .spk{color:var(--co)}.wc .acts .spk svg{width:17px;height:17px}.wc .acts .spk.on{background:var(--co);color:#fff}
+.ib svg{width:17px;height:17px}.ib:hover,.wc .acts .spk:hover{background:var(--card);color:var(--ink)}.wc .acts .spk:hover{color:var(--co)}
+.ib.on.star{color:var(--acc)}.ib.on.done{color:#fff;background:var(--ok)}
+.wc .ar{border-top:1px solid var(--line);padding-top:clamp(10px,1vw,13px);color:var(--ink)}
+.wc .m1{font-size:clamp(16.5px,.3vw + 15.5px,18px);font-weight:600;line-height:1.55}
+.wc .ms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wc .ms>span{font-size:clamp(14px,.2vw + 13.5px,15px);line-height:1.45;padding:3px 10px;border-radius:999px;background:var(--soft);max-width:100%}
+.wc .cl{color:var(--mute);font-weight:400;font-size:.86em;unicode-bidi:isolate}
+.wc.learned{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
 .more{display:block;margin:18px auto 0;padding:10px 22px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;min-height:44px}
 .empty{padding:40px 16px;text-align:center;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:22px}
@@ -361,11 +375,15 @@ function filtered(){const q=F.q.toLowerCase(),nq=norm(F.q);let r=W.filter(w=>(!F
  else if(F.sort==='rnd')r.sort((a,b)=>rk(a.id)-rk(b.id)||(a.id<b.id?-1:1));
  return r}
 function posLine(w){return w.pos.map(p=>posName(p[0])).join(' · ')}
-function cardHTML(w){return `<article class="wc${S.learned[w.id]?' learned':''}" data-id="${esc(w.id)}" tabindex="0">
- <div class="top2"><div class="hw en">${esc(w.w)}${w.sense?` <span class="ps">(${esc(w.sense)})</span>`:''}</div>
- <div class="acts">${spkBtn(sayW(w),t('listenW')+': '+w.w,'sm')}<button class="ib star${S.fav[w.id]?' on':''}" data-a="fav" aria-label="${t('fav')}" title="${t('fav')}" aria-pressed="${!!S.fav[w.id]}" type="button">${S.fav[w.id]?'★':'☆'}</button><button class="ib done${S.learned[w.id]?' on':''}" data-a="learn" aria-label="${t('learned')}" title="${t('learned')}" aria-pressed="${!!S.learned[w.id]}" type="button">✓</button></div></div>
- <div class="row"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(posLine(w))}</span>${w.custom?`<span class="lv">${t('custom')}</span>`:''}</div>
- <div class="ar">${esc(w.ar)}</div></article>`}
+const IC={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',starOn:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+function arParts(a){const o=[];let d=0,c='';for(const ch of String(a||'')){if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1);if((ch==='؛'||ch===';')&&!d){if(c.trim())o.push(c.trim());c=''}else c+=ch}if(c.trim())o.push(c.trim());return o}
+const arFmt=x=>esc(x).replace(/\(([^()]*)\)/g,'<span class="cl" dir="auto">($1)</span>');
+function arHTML(a){const p=arParts(a);if(!p.length)return '';return `<div class="m1">${arFmt(p[0])}</div>${p.length>1?`<div class="ms">${p.slice(1).map(x=>`<span>${arFmt(x)}</span>`).join('')}</div>`:''}`}
+function cardHTML(w){const L=!!S.learned[w.id],F=!!S.fav[w.id];return `<article class="wc${L?' learned':''}" data-id="${esc(w.id)}" tabindex="0">
+ <div class="hd"><div class="ttl"><div class="hw en">${esc(w.w)}</div>${w.sense?`<span class="sn">${esc(w.sense)}</span>`:''}
+ <div class="mt"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(posLine(w))}</span>${w.custom?`<span class="tg">${t('custom')}</span>`:''}${L?`<span class="lk">${IC.check}${t('learned')}</span>`:''}</div></div>
+ <div class="acts">${spkBtn(sayW(w),t('listenW')+': '+w.w,'sm')}<button class="ib star${F?' on':''}" data-a="fav" aria-label="${t('fav')}" title="${t('fav')}" aria-pressed="${F}" type="button">${F?IC.starOn:IC.star}</button><button class="ib done${L?' on':''}" data-a="learn" aria-label="${t('learned')}" title="${t('learned')}" aria-pressed="${L}" type="button">${IC.check}</button></div></div>
+ <div class="ar" lang="ar" dir="rtl">${arHTML(w.ar)}</div></article>`}
 function render(){if(!W.length)return;list=filtered();$('#count').textContent=t('shown')(list.length,W.length);
  $('#grid').innerHTML=list.length?list.slice(0,limit).map(cardHTML).join(''):`<div class="empty">—</div>`;$('#moreBtn').hidden=list.length<=limit;updProg()}
 $('#moreBtn').onclick=()=>{limit+=90;render()};
