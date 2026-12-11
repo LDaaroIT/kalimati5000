@@ -608,7 +608,7 @@ function stForms(){if(ST.forms)return ST.forms;const f={},ord={A1:1,A2:2,B1:3,B2
  return ST.forms=f}
 function stLookup(tok){const f=stForms();let k=tok.toLowerCase().replace(/[’']s$/,'').replace(/[’']/g,"'");return f[k]||f[k.replace(/'$/,'')]||null}
 function stTextHTML(en){let o='',last=0;const re=/\{\{([^|}]+)\|([^}]+)\}\}/g;let m;
- const plain=txt=>esc(txt).replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g,x=>`<span class="tw" data-tw="${x}">${x}</span>`);
+ const plain=txt=>{let r='',i=0;txt.replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g,(x,off)=>{r+=esc(txt.slice(i,off))+`<span class="tw" data-tw="${esc(x)}">${esc(x)}</span>`;i=off+x.length;return x});return r+esc(txt.slice(i))};
  while((m=re.exec(en))){o+=plain(en.slice(last,m.index));o+=`<span class="tw k" data-tw="${esc(m[1])}" data-id="${esc(m[2])}">${esc(m[1])}</span>`;last=re.lastIndex}
  return o+plain(en.slice(last))}
 function stLvCounts(){const c={};for(const l of LV){const a=ST.list.filter(s=>s.level===l);c[l]=[a.filter(s=>SP.read[s.id]).length,a.length]}return c}
