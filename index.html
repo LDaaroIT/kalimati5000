@@ -60,7 +60,9 @@ nav.tabs .n:empty,nav.tabs .n[data-z]{display:none}
    <a href="#study" data-v="study" data-t="tStudy">بطاقات الحفظ</a>
    <a href="#quiz" data-v="quiz" data-t="tQuiz">اختبار المعنى</a>
    <a href="#fill" data-v="fill" data-t="tFill">أكمل الفراغ</a>
+   <a href="#listen" data-v="listen" data-t="tListen">الاستماع</a>
    <a href="#review" data-v="review"><span data-t="tReview">المراجعة</span> <span class="n" id="revN">0</span></a>
+   <a href="#vocab" data-v="vocab" data-t="tVocab">مفرداتي</a>
    <a href="#progress" data-v="progress" data-t="tProgress">تقدمي</a>
   </nav>
   <div class="search" id="searchBox"><input id="q" type="search" autocomplete="off" data-ph="ph" placeholder="ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)"></div>
@@ -217,12 +219,49 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .fcAct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;margin:14px auto 0}
 .fcAct .btn{min-height:52px;padding:8px 12px;font-size:clamp(15px,1.5vw,16.5px);white-space:nowrap}.fcAct .btn span{overflow:hidden;text-overflow:ellipsis}
 .fcAct .btn.no{background:var(--card)}
+.plan{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 16px;margin:4px 0 16px}
+.plan.off{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.plHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.plRow{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto auto;gap:10px;align-items:center;padding:6px 0}
+.plL{font-size:14.5px}.plan .meter{background:var(--card);min-width:40px}.plRow .btn.sm{border:1px solid var(--line)}.plN{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.plF{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:14.5px}
+.revSum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
+.big1{display:flex;align-items:baseline;gap:8px}.big1 b{font-size:40px;line-height:1;color:var(--co)}.big1 span{color:var(--mute)}
+.up{display:flex;gap:8px;flex-wrap:wrap}
+.vbar{display:grid;gap:10px;margin:6px 0 14px}.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;min-height:38px}
+.chip b{font-weight:700;color:var(--mute);margin-inline-start:4px}.chip.on{background:var(--coS);border-color:var(--co);color:var(--co)}.chip.on b{color:var(--co)}
+.vtools{display:flex;gap:8px;flex-wrap:wrap}.vtools input{flex:1;min-width:180px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.vlist{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:760px){.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vi{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;border-inline-start-width:3px}
+.vi.l{border-inline-start-color:var(--acc)}.vi.k{border-inline-start-color:var(--co)}.vi.m{border-inline-start-color:var(--ok)}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:8px;direction:ltr}.vw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.vw .linkb{font-size:19px;font-weight:650;padding:0;color:var(--ink);text-decoration:none}.vm{font-size:15.5px;line-height:1.6}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+.seg button{border:0;background:transparent;color:var(--mute);padding:7px 4px;font-size:13.5px;min-height:36px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}.seg button.on{color:#fff;font-weight:600}.seg .on.l{background:var(--acc)}.seg .on.k{background:var(--co)}.seg .on.m{background:var(--ok)}
+.vnote{display:grid;gap:2px;text-align:start;border:1px dashed var(--line);background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:14.5px;cursor:pointer;white-space:pre-wrap}.vnote b{font-size:12.5px;color:var(--mute)}
+.vadd{font-size:14px;padding:0;align-self:flex-start}
+.vn textarea,#wNote{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:10px;font:inherit;font-size:15px;resize:vertical}
+.act{display:flex;align-items:flex-end;gap:3px;height:110px;padding:6px 0;border-bottom:1px solid var(--line);direction:ltr}
+.act span{flex:1;background:var(--co);border-radius:3px 3px 0 0;min-width:4px;opacity:.85}.act span.z{background:var(--line);opacity:1}
+.actAx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.stat{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.lsBox{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 12px}
+.lsPlay.spk{width:86px;height:86px;border-radius:50%;background:var(--coS);color:var(--co);border:2px solid color-mix(in srgb,var(--co) 40%,transparent)}.lsPlay.spk svg{width:38px;height:38px}.lsPlay.spk.on{background:var(--co);color:#fff}
+.lsAns .wrow{display:inline-flex;gap:10px;align-items:center;direction:ltr}.lsM{font-size:18px;margin-top:6px}
+.fam{display:grid;gap:8px}.famI{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.famH{display:flex;align-items:center;gap:8px;flex-wrap:wrap;direction:ltr}.famH .linkb{font-size:17px;font-weight:650;padding:0}
+.famM{font-size:15px;margin-top:4px}.famE{font-size:14px;color:var(--mute);margin-top:4px;direction:ltr;text-align:left}
 @media (prefers-reduced-motion:reduce){.anim,.opt,.fb,.fc{animation:none!important}.fcIn{transition:none}.opt.right,.opt.wrong{animation:none}}
 </style>
 <section class="view" id="v-study" hidden><div class="panel" id="studyP"></div></section>
 <section class="view" id="v-quiz" hidden><div class="panel" id="quizP"></div></section>
 <section class="view" id="v-fill" hidden><div class="panel" id="fillP"></div></section>
+<section class="view" id="v-listen" hidden><div class="panel" id="lsP"></div></section>
 <section class="view" id="v-review" hidden><div class="panel" id="revP"></div></section>
+<section class="view" id="v-vocab" hidden><div class="panel" id="vocP"></div></section>
 <section class="view" id="v-stories" hidden><div id="stP"></div></section>
 <section class="view" id="v-progress" hidden><div class="panel" id="progP"></div></section>
 </main>
@@ -276,7 +315,7 @@ form.ed input,form.ed select{border:1px solid var(--line);border-radius:10px;pad
 @media(max-width:640px){
  .brand p{display:none}.ring{order:3;flex:1 1 100%;min-width:0}.top{gap:10px}
  main{padding-top:14px}.grid{grid-template-columns:1fr}
- .ov{padding:0;align-items:stretch}.card{border-radius:0;min-height:100%;width:100%;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+ .ov{padding:0;align-items:flex-start}.card{border-radius:0;min-height:100%;width:100%;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
  .x{position:fixed;top:10px;inset-inline-end:10px;z-index:3;background:var(--card);border:1px solid var(--line)}
  .acts3{gap:6px}.tb{font-size:13.5px;padding:6px 8px}
  .panel{border-radius:14px}
@@ -351,22 +390,44 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LV=['A1','A2','B1','B2','C1'];
 const POS_AR={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف/حال',preposition:'حرف جر',conjunction:'أداة ربط',pronoun:'ضمير',determiner:'محدد',exclamation:'تعجب',number:'عدد','modal verb':'فعل ناقص (modal)','auxiliary verb':'فعل مساعد',article:'أداة','infinitive marker':'علامة المصدر'};
 const T={
- ar:{title:'كلماتي 5000',sub:'أشهر 5000 كلمة من Oxford',tBrowse:'الكلمات',tStudy:'بطاقات الحفظ',tQuiz:'اختبار المعنى',tFill:'أكمل الفراغ',tReview:'المراجعة',tProgress:'تقدمي',ph:'ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)',addWord:'+ إضافة كلمة',more:'عرض المزيد',lvNote:'المستويات حسب تصنيف أكسفورد الرسمي: كلمات Oxford 3000 من A1 إلى B2، والكلمات الإضافية في Oxford 5000 من B2 إلى C1.',stX:'الكلمات الجديدة (5000)',fixed:'كلمة ثابتة: لا تتغير صيغتها.',all:'الكل',allPos:'كل الأنواع',allSt:'كل الحالات',lfAll:'كل الكلمات',lfL:'المحفوظة',lfN:'غير المحفوظة',stL:'محفوظة',stN:'غير محفوظة',stF:'المفضلة',stR:'تحتاج مراجعة',allSets:'كل المجموعات',sortAZ:'الترتيب: أبجدي A–Z',sortZA:'الترتيب: عكسي Z–A',sortRnd:'الترتيب: عشوائي',reshuffle:'↻ اخلط من جديد',set:'مجموعة',shown:(n,t)=>`${n} كلمة من ${t}`,learned:'محفوظة',fav:'مفضلة',rev:'للمراجعة',
+ ar:{title:'كلماتي 5000',sub:'أشهر 5000 كلمة من Oxford',tBrowse:'الكلمات',tStudy:'بطاقات الحفظ',tQuiz:'اختبار المعنى',tFill:'أكمل الفراغ',tReview:'المراجعة',tListen:'الاستماع',tVocab:'مفرداتي',
+vsL:'قيد التعلّم',vsK:'أعرفها',vsM:'أتقنتها',vsAll:'الكل',
+vTitle:'مفرداتي',vHow:'الكلمات التي حفظتها بالنجمة ☆. صنّفها وأضف ملاحظاتك، ويتغير التصنيف تلقائيًا مع مراجعاتك.',vEmpty:'لم تحفظ أي كلمة بعد. اضغط ☆ على أي كلمة لتظهر هنا.',vNone:'لا توجد كلمات في هذا التصنيف.',vSearch:'ابحث في مفرداتي',vQuiz:'اختبرني في مفرداتي',
+note:'ملاحظتي',notePh:'اكتب ملاحظة شخصية عن هذه الكلمة…',noteAdd:'أضف ملاحظة',noteSaved:'حُفظت الملاحظة',remove2:'إزالة من مفرداتي',
+due:'مستحقة اليوم',dueNone:'لا توجد مراجعات مستحقة الآن. أحسنت!',dueTom:n=>`غدًا: ${n}`,dueWeek:n=>`خلال 7 أيام: ${n}`,
+revHow2:'نظام تكرار متباعد: الكلمة التي تخطئ فيها تعود اليوم، والتي تجيب عنها صحيحًا تتباعد مراجعتها (يوم، يومان، 4، 8، 16 يومًا…). الكلمات الصعبة تتكرر أكثر.',
+lQ:'ابدأ مراجعة المعاني',lF:'مراجعة بإكمال الفراغ',lL:'مراجعة بالاستماع',boxN:b=>`المرحلة ${b}/7`,
+planT:'خطة اليوم',planOff:'خطة يومية اختيارية: حدّد عدد الكلمات الجديدة يوميًا ووقتك، ونوزّعه لك بين التعلم والمراجعة والاختبارات.',planOn:'تفعيل الخطة',planEdit:'تعديل',planStop:'إيقاف الخطة',planNew:'كلمات جديدة يوميًا',planMin:'الوقت اليومي (دقائق)',planSave:'حفظ',
+pNew:'كلمات جديدة',pRevd:'مراجعات',pQz:'أسئلة اختبار',go:'ابدأ',split:(a,b,c)=>`تقريبًا: ${a} د تعلم · ${b} د مراجعة · ${c} د اختبارات`,planDone:'أنجزت خطة اليوم 🎉',
+pMast:'أتقنتها',pDue:'تحتاج مراجعة الآن',pAcc7:'دقة آخر 7 أيام',pStreak:'أيام متتالية',actT:'سجل النشاط',act30:'آخر 30 يومًا',actLeg:'كل عمود = نشاط يوم (كلمات جديدة + مراجعات + أسئلة)',actNone:'لا يوجد نشاط مسجل بعد.',actDay:(d,a,b,c,e)=>`${d}: ${a} جديدة · ${b} مراجعة · ${c} سؤالًا (${e})`,stStat:'التصنيف',
+lsHow:'استمع للكلمة ثم اختر الإجابة الصحيحة. الكلمة لا تظهر قبل الإجابة.',lsPlay:'استمع',lsSlow:'أبطأ',lsModeW:'اختر الكلمة التي سمعتها',lsModeM:'اختر معنى ما سمعته',lsTap:'اضغط ▶ للاستماع',
+family:'عائلة الكلمة',famHow:'كلمات مشتقة ومرتبطة من القائمة',tProgress:'تقدمي',ph:'ابحث بالإنجليزية أو العربية… (مثلاً: went أو يكتب)',addWord:'+ إضافة كلمة',more:'عرض المزيد',lvNote:'المستويات حسب تصنيف أكسفورد الرسمي: كلمات Oxford 3000 من A1 إلى B2، والكلمات الإضافية في Oxford 5000 من B2 إلى C1.',stX:'الكلمات الجديدة (5000)',fixed:'كلمة ثابتة: لا تتغير صيغتها.',all:'الكل',allPos:'كل الأنواع',allSt:'كل الحالات',lfAll:'كل الكلمات',lfL:'المحفوظة',lfN:'غير المحفوظة',stL:'محفوظة',stN:'غير محفوظة',stF:'المفضلة',stR:'تحتاج مراجعة',allSets:'كل المجموعات',sortAZ:'الترتيب: أبجدي A–Z',sortZA:'الترتيب: عكسي Z–A',sortRnd:'الترتيب: عشوائي',reshuffle:'↻ اخلط من جديد',set:'مجموعة',shown:(n,t)=>`${n} كلمة من ${t}`,learned:'محفوظة',fav:'مفضلة',rev:'للمراجعة',
   voice:'الصوت',voiceAuto:'تلقائي (أفضل صوت متوفر)',voiceTest:'جرب الصوت',voiceHint:'إذا الصوت مو واضح، اختر صوت ثاني. الأصوات اللي فيها Google أو Natural أو Enhanced غالبًا أوضح.',noVoices:'ما فيه أصوات إنجليزية في هذا الجهاز.',pron:'النطق',meaningH:'المعنى',formsNote:'اسم علم: يبدأ بحرف كبير، وما له جمع مستخدم.',bkFile:'تنزيل ملف النسخة',bkLoad:'استيراد من ملف',bkHow:'تقدر تنقل تقدمك لجهاز ثاني بتسجيل الدخول بنفس الحساب، أو بتنزيل ملف النسخة وفتحه من الجهاز الثاني.',undo:'رجعنا النسخة اللي قبل.',undoBtn:'تراجع عن آخر استعادة',roundDone:'خلصت كل كلمات هذا المصدر في هذي الجولة، بنبدأ جولة جديدة.',
   listen:'استمع',listenW:'استمع للكلمة',listenS:'استمع للجملة',speed:'سرعة النطق',byPos:'النطق حسب نوع الكلمة:',noTts:'متصفحك ما يدعم النطق الصوتي، جرب متصفح ثاني مثل Chrome أو Safari.',ttsErr:'ما قدرنا نشغل الصوت، جرب مرة ثانية.',noEn:'ما لقينا صوت إنجليزي أمريكي في جهازك، بنستخدم الصوت المتوفر.',
   forms:'التصريفات',verb:'الفعل',noun:'الاسم',adj:'الصفة',adv:'الظرف',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'غير معدود (لا جمع له)',plo:'يستخدم بصيغة الجمع فقط',comp:'Comparative',sup:'Superlative',nong:'لا تستخدم عادة للمقارنة',ex:'أمثلة',related:'كلمات مشتقة من القائمة',defn:'التعريف',prev:'السابقة',next:'التالية',speak:'نطق',edit:'تعديل',
   srcLbl:'مصدر الأسئلة',srcAll:'كل الكلمات',srcRev:'كلمات المراجعة',srcFav:'المفضلة',srcLearned:'المحفوظة',dir1:'إنجليزي ← عربي',dir2:'عربي ← إنجليزي',qWhat:'ما معنى هذه الكلمة؟',qWhich:'أي كلمة تعني:',score:(c,n)=>`النتيجة: ${c} / ${n}`,right:'إجابة صحيحة!',wrong:'إجابة خاطئة — أضيفت إلى المراجعة.',nextQ:'السؤال التالي',fillQ:'اختر الكلمة المناسبة لإكمال الجملة:',noWords:'لا توجد كلمات في هذا المصدر بعد.',
   stTitle:'بطاقات الحفظ',stHint:'اضغط على البطاقة لإظهار المعنى',know:'أعرفها ✓',prev:'السابقة',next:'التالية',details:'تفاصيل الكلمة',notYet:'لم أحفظها بعد',stDone:'أنهيت هذه المجموعة!',stFrom:'المجموعة',onlyNew:'غير المحفوظة فقط',
-  revTitle:'الكلمات التي تحتاج إلى مراجعة',revEmpty:'لا توجد كلمات للمراجعة. أخطاؤك في الاختبارات تظهر هنا تلقائيًا.',revStart:'ابدأ اختبار المراجعة',wrongN:n=>`أخطأت ${n} مرة`,remove:'إزالة',revHow:'تحذف الكلمة من المراجعة بعد إجابتين صحيحتين متتاليتين عليها.',
+  revTitle:'الكلمات التي تحتاج إلى مراجعة',revEmpty:'لا توجد كلمات للمراجعة. أخطاؤك في الاختبارات تظهر هنا تلقائيًا.',revStart:'ابدأ اختبار المراجعة',wrongN:n=>`أخطأت ${n} مرة`,remove:'إزالة',revHow:'',
   progTitle:'تقدمي',pLearned:'كلمة محفوظة',pFav:'في المفضلة',pRev:'للمراجعة',pAcc:'دقة الاختبارات',byLevel:'حسب المستوى',backup:'نسخة احتياطية',copy:'نسخ',restore:'استعادة من نص',saved:'تم الحفظ',syncOn:'يحفظ تقدمك في حسابك ويتزامن بين أجهزتك.',syncOff:'يحفظ تقدمك في هذا المتصفح بس. سجل دخولك عشان يتزامن بين كل أجهزتك.',copied:'تم النسخ',restored:'تمت الاستعادة',bad:'النص غير صالح',
   edTitle:'إضافة / تعديل كلمة',fW:'الكلمة',fPos:'نوع الكلمة',fLv:'المستوى',fAr:'المعنى بالعربية',fDef:'تعريف بالإنجليزية',fEx:'جملة مثال',fExAr:'ترجمة الجملة',save:'حفظ',cancel:'إلغاء',custom:'مضافة',loading:'جارٍ تحميل الكلمات…',reset:'إعادة ضبط التقدم',resetQ:'اضغط مرة أخرى للتأكيد',markL:'حفظتها',markF:'المفضلة',markR:'راجعها',close:'إغلاق'},
- en:{title:'Kalimati 5000',sub:'The 5000 most common words from Oxford',tBrowse:'Words',tStudy:'Flashcards',tQuiz:'Meaning quiz',tFill:'Fill the gap',tReview:'Review',tProgress:'My progress',ph:'Search in English or Arabic… (e.g. went or يكتب)',addWord:'+ Add word',more:'Show more',lvNote:'Levels follow Oxford\'s official ratings: Oxford 3000 words run A1–B2, the extra Oxford 5000 words are B2–C1.',stX:'New words (5000 list)',fixed:'Invariable word: it has no other forms.',all:'All',allPos:'All parts of speech',allSt:'Any status',lfAll:'All Words',lfL:'Learned',lfN:'Not Learned',stL:'Learned',stN:'Not learned',stF:'Favorites',stR:'Needs review',allSets:'All sets',sortAZ:'Order: A–Z',sortZA:'Order: Z–A',sortRnd:'Order: random',reshuffle:'↻ Shuffle again',set:'Set',shown:(n,t)=>`${n} of ${t} words`,learned:'Learned',fav:'Favorite',rev:'Review',
+ en:{title:'Kalimati 5000',sub:'The 5000 most common words from Oxford',tBrowse:'Words',tStudy:'Flashcards',tQuiz:'Meaning quiz',tFill:'Fill the gap',tReview:'Review',tListen:'Listening',tVocab:'My Vocabulary',
+vsL:'Learning',vsK:'Known',vsM:'Mastered',vsAll:'All',
+vTitle:'My Vocabulary',vHow:'Words you saved with ☆. Sort them and add notes; the status also updates automatically as you review.',vEmpty:'No saved words yet. Tap ☆ on any word to add it here.',vNone:'No words in this group.',vSearch:'Search my vocabulary',vQuiz:'Quiz me on my vocabulary',
+note:'My note',notePh:'Write a personal note about this word…',noteAdd:'Add a note',noteSaved:'Note saved',remove2:'Remove from My Vocabulary',
+due:'Due today',dueNone:'Nothing due right now. Well done!',dueTom:n=>`Tomorrow: ${n}`,dueWeek:n=>`Next 7 days: ${n}`,
+revHow2:'Spaced repetition: a word you miss comes back today; a word you get right comes back later each time (1, 2, 4, 8, 16 days…). Hard words repeat more often.',
+lQ:'Review meanings',lF:'Review with fill-in',lL:'Review by listening',boxN:b=>`Stage ${b}/7`,
+planT:"Today's plan",planOff:'Optional daily plan: choose new words per day and your time, and it is split between learning, review and quizzes.',planOn:'Turn on plan',planEdit:'Edit',planStop:'Turn off plan',planNew:'New words per day',planMin:'Daily time (minutes)',planSave:'Save',
+pNew:'New words',pRevd:'Reviews',pQz:'Quiz questions',go:'Start',split:(a,b,c)=>`About ${a} min learning · ${b} min review · ${c} min quizzes`,planDone:"Today's plan done 🎉",
+pMast:'mastered',pDue:'need review now',pAcc7:'accuracy, last 7 days',pStreak:'day streak',actT:'Activity',act30:'Last 30 days',actLeg:'Each bar = one day (new words + reviews + questions)',actNone:'No activity yet.',actDay:(d,a,b,c,e)=>`${d}: ${a} new · ${b} reviews · ${c} questions (${e})`,stStat:'Status',
+lsHow:'Listen to the word, then choose the right answer. The word is hidden until you answer.',lsPlay:'Listen',lsSlow:'Slower',lsModeW:'Choose the word you heard',lsModeM:'Choose the meaning',lsTap:'Tap ▶ to listen',
+family:'Word family',famHow:'Derived and related words from the list',tProgress:'My progress',ph:'Search in English or Arabic… (e.g. went or يكتب)',addWord:'+ Add word',more:'Show more',lvNote:'Levels follow Oxford\'s official ratings: Oxford 3000 words run A1–B2, the extra Oxford 5000 words are B2–C1.',stX:'New words (5000 list)',fixed:'Invariable word: it has no other forms.',all:'All',allPos:'All parts of speech',allSt:'Any status',lfAll:'All Words',lfL:'Learned',lfN:'Not Learned',stL:'Learned',stN:'Not learned',stF:'Favorites',stR:'Needs review',allSets:'All sets',sortAZ:'Order: A–Z',sortZA:'Order: Z–A',sortRnd:'Order: random',reshuffle:'↻ Shuffle again',set:'Set',shown:(n,t)=>`${n} of ${t} words`,learned:'Learned',fav:'Favorite',rev:'Review',
   voice:'Voice',voiceAuto:'Automatic (best available)',voiceTest:'Test voice',voiceHint:'If the voice is unclear, pick another. Voices named Google, Natural or Enhanced are usually clearer.',noVoices:'No English voices on this device.',pron:'Pronunciation',meaningH:'Meaning',formsNote:'Proper noun: starts with a capital letter and has no plural in normal use.',bkFile:'Download backup file',bkLoad:'Import from file',bkHow:'Move your progress to another device by signing in with the same account, or by downloading the backup file and opening it on the other device.',undo:'Previous progress restored.',undoBtn:'Undo last restore',roundDone:'You have seen every word in this source this round. Starting a new round.',
   listen:'Listen',listenW:'Listen to the word',listenS:'Listen to the sentence',speed:'Speech speed',byPos:'Pronunciation by part of speech:',noTts:'Your browser does not support speech. Try Chrome or Safari.',ttsErr:'Could not play the audio, please try again.',noEn:'No American English voice found on this device; using the closest available.',
   forms:'Word forms',verb:'Verb',noun:'Noun',adj:'Adjective',adv:'Adverb',base:'Base form',past:'Past simple',pp:'Past participle',ing:'Present participle (-ing)',s3:'3rd person singular',plural:'Plural',unc:'Uncountable (no plural)',plo:'Used in plural form only',comp:'Comparative',sup:'Superlative',nong:'Not usually compared',ex:'Examples',related:'Related words in the list',defn:'Definition',prev:'Previous',next:'Next',speak:'Listen',edit:'Edit',
   srcLbl:'Question source',srcAll:'All words',srcRev:'Review words',srcFav:'Favorites',srcLearned:'Learned',dir1:'English → Arabic',dir2:'Arabic → English',qWhat:'What does this word mean?',qWhich:'Which word means:',score:(c,n)=>`Score: ${c} / ${n}`,right:'Correct!',wrong:'Wrong — added to your review list.',nextQ:'Next question',fillQ:'Choose the word that completes the sentence:',noWords:'No words in this source yet.',
   stTitle:'Flashcards',stHint:'Tap the card to show the meaning',know:'I know it ✓',prev:'Previous',next:'Next',details:'Word details',notYet:'Not yet',stDone:'You finished this set!',stFrom:'Set',onlyNew:'Not learned only',
-  revTitle:'Words to review',revEmpty:'Nothing to review. Words you get wrong in quizzes appear here automatically.',revStart:'Start review quiz',wrongN:n=>`Missed ${n}×`,remove:'Remove',revHow:'A word leaves this list after two correct answers in a row.',
+  revTitle:'Words to review',revEmpty:'Nothing to review. Words you get wrong in quizzes appear here automatically.',revStart:'Start review quiz',wrongN:n=>`Missed ${n}×`,remove:'Remove',revHow:'',
   progTitle:'My progress',pLearned:'words learned',pFav:'favorites',pRev:'to review',pAcc:'quiz accuracy',byLevel:'By level',backup:'Backup',copy:'Copy',restore:'Restore from text',saved:'Saved',syncOn:'Your progress is saved to your account and syncs across devices.',syncOff:'Your progress is saved in this browser only. Sign in to sync it across your devices.',copied:'Copied',restored:'Restored',bad:'That text is not a valid backup',
   edTitle:'Add / edit a word',fW:'Word',fPos:'Part of speech',fLv:'Level',fAr:'Arabic meaning',fDef:'English definition',fEx:'Example sentence',fExAr:'Sentence translation',save:'Save',cancel:'Cancel',custom:'Added',loading:'Loading words…',reset:'Reset progress',resetQ:'Tap again to confirm',markL:'Mark learned',markF:'Favorite',markR:'Review',close:'Close'}
 };
@@ -456,7 +517,7 @@ function render(){if(!W.length)return;list=filtered();$('#count').textContent=t(
 $('#moreBtn').onclick=()=>{limit+=90;render()};
 $('#grid').onclick=e=>{const c=e.target.closest('.wc');if(!c)return;const a=e.target.closest('[data-a]');if(a){e.stopPropagation();toggle(a.dataset.a,c.dataset.id);render();return}openWord(c.dataset.id,list)};
 $('#grid').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('.wc');if(c)openWord(c.dataset.id,list)}};
-function toggle(a,id){if(a==='fav'){S.fav[id]?delete S.fav[id]:S.fav[id]=1}else if(a==='learn'){S.learned[id]?delete S.learned[id]:S.learned[id]=Date.now()}else if(a==='rev'){S.rev[id]?delete S.rev[id]:S.rev[id]={n:0,s:0}}persist();updProg()}
+function toggle(a,id){if(a==='fav'){S.fav[id]?delete S.fav[id]:S.fav[id]=1}else if(a==='learn'){if(S.learned[id]){if(Date.now()-S.learned[id]<DAY&&dKey(Math.floor((S.learned[id]-new Date().getTimezoneOffset()*6e4)/DAY))===dKey(today())){const a=todayLog();if(a[0]>0)logDay(0,-1)}delete S.learned[id]}else{S.learned[id]=Date.now();logDay(0)}}else if(a==='rev'){if(due(id))delete S.rev[id];else{const r=S.rev[id]||(S.rev[id]={n:0,s:0,b:0});r.d=today()}}persist();updProg()}
 
 /* ---------- word card ---------- */
 let nav=[],cur=null;
@@ -470,22 +531,25 @@ function formsHTML(w){const f=w.forms||{},o=[],dl=rows=>`<dl>${rows.filter(r=>r[
  return `<div class="sec"><h3>${t('forms')}</h3>${o.length?`<div class="fgrid">${o.join('')}</div>`:`<p class="pill" style="margin:0">${t('fixed')}</p>`}</div>`}
 function exHTML(w){const b=(e,a)=>e?`<div class="exb"><div class="eh"><div class="e">${esc(e)}</div>${spkBtn(e,t('listenS'))}</div><div class="a ar">${esc(a||'')}</div></div>`:'';return `<div class="sec"><h3>${t('ex')}</h3>${b(w.ex,w.exAr)}${b(w.ex2,w.ex2Ar)}</div>`}
 function openWord(id,from){const w=M[id];if(!w)return;cur=id;if(from)nav=from.map(x=>x.id);if(!nav.includes(id))nav=[id];
- const i=nav.indexOf(id),rel=(w.rel||[]).map(r=>M[r]).filter(Boolean);
+ const i=nav.indexOf(id),rel=famOf(id).map(r=>M[r]);
  $('#cardBox').innerHTML=`<button class="ib x" data-c="close" aria-label="${t('close')}" type="button">✕</button>
  <div class="chead"><div><div class="hwrow"><h2 class="hw en">${esc(w.w)}</h2>${spkBtn(sayW(w),t('listenW'),'lg')}</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><span class="lv">${esc(w.level)}</span><span class="ps">${esc(w.pos.map(p=>posName(p[0])+' ('+p[1]+')').join(' · '))}</span>${w.sense?`<span class="ps ltr">· ${esc(w.sense)}</span>`:''}${w.custom?`<span class="lv">${t('custom')}</span>`:''}</div></div></div>
  <div class="meaning"><p class="arM ar">${esc(w.ar)}</p><p class="def ltr">${esc(w.def)}</p></div>
  <div class="acts3">
   <button class="tb star${S.fav[id]?' on':''}" data-c="fav" type="button" aria-pressed="${!!S.fav[id]}"><span class="ic">${S.fav[id]?'★':'☆'}</span> ${t('markF')}</button>
   <button class="tb done${S.learned[id]?' on':''}" data-c="learn" type="button" aria-pressed="${!!S.learned[id]}"><span class="ic">✓</span> ${t('markL')}</button>
-  <button class="tb rev${S.rev[id]?' on':''}" data-c="rev" type="button" aria-pressed="${!!S.rev[id]}"><span class="ic">↻</span> ${t('markR')}</button></div>
+  <button class="tb rev${due(id)?' on':''}" data-c="rev" type="button" aria-pressed="${due(id)}"><span class="ic">↻</span> ${t('markR')}</button></div>
  <div class="sec"><h3>${t('pron')}</h3><div class="setrow">${spdHTML()}</div>${pvHTML(w)?`<div style="margin-top:10px">${pvHTML(w)}</div>`:''}</div>
  ${exHTML(w)}${formsHTML(w)}
- ${rel.length?`<div class="sec"><h3>${t('related')}</h3><div class="rel">${rel.map(r=>`<button type="button" data-r="${esc(r.id)}">${esc(r.w)}</button>`).join('')}</div></div>`:''}
+ ${rel.length?`<div class="sec"><h3>${t('family')}</h3><p class="hint" style="margin:-4px 0 10px">${t('famHow')}</p><div class="fam">${rel.map(r=>`<div class="famI"><div class="famH"><button type="button" class="linkb en" data-r="${esc(r.id)}">${esc(r.w)}</button>${spkBtn(sayW(r),t('listenW'),'sm')}<span class="ps">${esc(posLine(r))}</span><span class="lv">${esc(r.level)}</span></div><div class="ar famM">${arFmt(arParts(r.ar).slice(0,2).join('؛ '))}</div>${r.ex?`<div class="famE"><span class="en">${esc(r.ex)}</span></div>`:''}</div>`).join('')}</div></div>`:''}
+ <div class="sec"><h3>${t('note')}</h3><textarea id="wNote" rows="2" placeholder="${t('notePh')}" aria-label="${t('note')}">${esc(noteOf(id))}</textarea></div>
  <div id="wStory"></div>
  <button class="linkb" data-c="edit" type="button">✎ ${t('edit')}</button>
  <div class="nav2"><button class="btn alt" data-c="prev" type="button" ${i<=0?'disabled':''}>${lang==='ar'?'→':'←'} ${t('prev')}</button><span class="pill">${i+1} / ${nav.length}</span><button class="btn alt" data-c="next" type="button" ${i>=nav.length-1?'disabled':''}>${t('next')} ${lang==='ar'?'←':'→'}</button></div>`;
+ {const ta=$('#wNote');ta.oninput=()=>{clearTimeout(ta._t);ta._t=setTimeout(()=>{setNote(id,ta.value);const b=$('#cardBox [data-c=fav]');if(b&&S.fav[id]&&!b.classList.contains('on')){b.classList.add('on');b.setAttribute('aria-pressed','true');b.querySelector('.ic').textContent='★'}},500)};ta.onblur=()=>{clearTimeout(ta._t);if(noteOf(id)!==ta.value.trim())setNote(id,ta.value)}}
  $('#ov').hidden=false;document.body.style.overflow='hidden';const h='#w-'+id;if(location.hash!==h)history.replaceState(null,'',h);$('#cardBox').querySelector('[data-c=close]').focus({preventScroll:true});wStory(id)}
 /* the story where this word appears (highlighted key word first), loaded with the stories file */
+let FAM=null;function famOf(id){if(!FAM){FAM={};for(const x of W)for(const r of x.rel||[])(FAM[r]=FAM[r]||[]).push(x.id)}const w=M[id],o=[];for(const r of [...(w.rel||[]),...(FAM[id]||[])])if(M[r]&&r!==id&&!o.includes(r))o.push(r);return o}
 function wStory(id){if(typeof stLoad!=='function')return;stLoad().then(()=>{const box=$('#wStory');if(cur!==id||!box)return;const s=ST.list.find(x=>x.id===(ST.idx||{})[id]);if(!s)return;
  box.innerHTML=`<div class="sec"><h3>${t('stIn')}</h3><button class="linkb" type="button" id="wStoryB"><span class="lv">${s.level}</span> ${esc(s.title)} <span class="ar">· ${esc(s.titleAr)}</span></button></div>`;
  $('#wStoryB').onclick=()=>{location.hash='s-'+s.id}}).catch(()=>{})}
@@ -578,13 +642,38 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const pick=(a,n)=>shuf(a).slice(0,n);
 /* A deck goes through every word of a source once before anything repeats.
    Words you keep missing (highest miss count) are spread through the front of the deck. */
-function makeDeck(p){const weak=p.filter(w=>S.rev[w.id]).sort((a,b)=>(S.rev[b.id].n||0)-(S.rev[a.id].n||0)||Math.random()-.5),rest=shuf(p.filter(w=>!S.rev[w.id])),d=[];
+function makeDeck(p){const weak=p.filter(w=>due(w.id)).sort((a,b)=>(S.rev[b.id].n||0)-(S.rev[a.id].n||0)||stage(a.id)-stage(b.id)||Math.random()-.5),rest=shuf(p.filter(w=>!due(w.id))),d=[];
  while(weak.length||rest.length){if(weak.length)d.push(weak.shift());for(let k=0;k<2&&rest.length;k++)d.push(rest.shift())}return d.map(w=>w.id)}
 function nextFrom(st,p){const ids=new Set(p.map(w=>w.id));if(st.key!==st.src+'|'+p.length){st.key=st.src+'|'+p.length;st.deck=makeDeck(p)}
  st.deck=st.deck.filter(id=>ids.has(id)&&M[id]);if(!st.deck.length){st.deck=makeDeck(p);if(st.started&&p.length>1)toast(t('roundDone'))}
  if(st.w&&st.deck.length>1&&st.deck[0]===st.w.id)st.deck.splice(1,0,st.deck.shift());st.started=true;return M[st.deck.shift()]}
-function pool(src){return W.filter(w=>src==='rev'?S.rev[w.id]:src==='fav'?S.fav[w.id]:src==='learned'?S.learned[w.id]:LV.includes(src)?w.level===src:true)}
-function grade(id,ok){S.stats.q++;if(ok)S.stats.c++;if(ok){if(S.rev[id]){S.rev[id].s++;if(S.rev[id].s>=2)delete S.rev[id]}}else{S.rev[id]=S.rev[id]||{n:0,s:0};S.rev[id].n++;S.rev[id].s=0}persist();updProg()}
+/* ---------- spaced repetition (records live in S.rev: n=misses, s=streak, b=stage 0-7, d=due day) ---------- */
+const DAY=864e5,IVL=[0,1,2,4,8,16,35,70];
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
+const dKey=d=>new Date(d*DAY).toISOString().slice(0,10);
+function due(id){const r=S.rev[id];return !!r&&(r.d==null||r.d<=today())}
+function stage(id){const r=S.rev[id];return r?(r.b!=null?r.b:(r.n?0:1)):0}
+function ivl(b,n){let v=IVL[Math.min(b,7)];if(b>0){if(n>=3)v=Math.max(1,Math.round(v*.6));else if(n)v=Math.max(1,Math.round(v*.8))}return v}
+function logDay(i,k=1){const st=S.stats,d=st.d||(st.d={}),key=dKey(today()),a=d[key]||(d[key]=[0,0,0,0]);a[i]+=k;
+ const ks=Object.keys(d);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(x=>delete d[x])}
+/* ok=true/false. A correct answer only moves a word forward when it is due (early answers do not skip stages).
+   Correct answers on words you never missed and never learned do not add them to the schedule. */
+function srs(id,ok){const T0=today(),wasDue=due(id);let r=S.rev[id];
+ if(!r){if(ok&&!S.learned[id])return;r=S.rev[id]={n:0,s:0,b:ok?1:0,d:T0}}
+ if(r.b==null)r.b=r.n?0:1;
+ if(ok){r.s=(r.s||0)+1;if(r.d==null||r.d<=T0){r.b=Math.min(r.b+1,7);r.d=T0+ivl(r.b,r.n||0)}}
+ else{r.n=(r.n||0)+1;r.s=0;r.b=0;r.d=T0}
+ if(wasDue)logDay(1)}
+function vStat(id){return S.learned[id]?(stage(id)>=5&&S.rev[id]?'m':'k'):'l'}
+function setVStat(id,st){const T0=today();let r=S.rev[id]||(S.rev[id]={n:0,s:0,b:0,d:T0});
+ if(st==='l'){delete S.learned[id];r.b=Math.min(stage(id),1);r.d=T0}
+ else{if(!S.learned[id]){S.learned[id]=Date.now();logDay(0)}r.b=st==='m'?Math.max(stage(id),5):Math.min(Math.max(stage(id),2),4);r.d=T0+ivl(r.b,r.n||0)}
+ persist()}
+const noteOf=id=>{const f=S.fav[id];return f&&typeof f==='object'?f.n||'':''};
+function setNote(id,txt){txt=String(txt||'').trim().slice(0,600);if(txt)S.fav[id]={n:txt};else if(S.fav[id])S.fav[id]=1;persist()}
+const dueIds=()=>Object.keys(S.rev).filter(id=>M[id]&&due(id));
+function pool(src){return W.filter(w=>src==='rev'?due(w.id):src==='fav'?S.fav[w.id]:src==='learned'?S.learned[w.id]:LV.includes(src)?w.level===src:true)}
+function grade(id,ok){S.stats.q++;if(ok)S.stats.c++;logDay(2);if(ok)logDay(3);srs(id,ok);persist();updProg()}
 function srcSel(id,val){return `<select class="sel" id="${id}" aria-label="${t('srcLbl')}">${[['all',t('srcAll')],...LV.map(l=>[l,l]),['rev',t('srcRev')],['fav',t('srcFav')],['learned',t('srcLearned')]].map(([v,n])=>`<option value="${v}" ${val===v?'selected':''}>${n}</option>`).join('')}</select>`}
 
 /* ---------- meaning quiz ---------- */
@@ -643,21 +732,92 @@ function studyDraw(){const P=$('#studyP');let so='';for(const l of LV){const n=M
  $('#sSet').onchange=e=>{SC.set=e.target.value;studyNew()};$('#sNew').onchange=e=>{SC.onlyNew=e.target.checked;studyNew()};
  if(w){const F=$('#flip');F.onclick=()=>{SC.show=!SC.show;F.classList.toggle('on',SC.show);F.setAttribute('aria-pressed',SC.show)};F.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();F.click()}};
   $('#sPrev').onclick=()=>{if(SC.i>0){SC.i--;SC.show=false;studyDraw()}};$('#sNext').onclick=()=>{if(SC.i<N-1){SC.i++;SC.show=false;studyDraw()}};
-  $('#sYes').onclick=()=>{S.learned[w.id]=Date.now();persist();SC.i++;SC.show=false;studyDraw()};
-  $('#sNo').onclick=()=>{S.rev[w.id]=S.rev[w.id]||{n:0,s:0};delete S.learned[w.id];persist();SC.i++;SC.show=false;studyDraw()};
+  $('#sYes').onclick=()=>{if(!S.learned[w.id]){S.learned[w.id]=Date.now();logDay(0)}srs(w.id,true);persist();SC.i++;SC.show=false;studyDraw()};
+  $('#sNo').onclick=()=>{srs(w.id,false);delete S.learned[w.id];persist();SC.i++;SC.show=false;studyDraw()};
   $('#sOpen').onclick=()=>openWord(w.id,SC.items)}}
 
 /* ---------- review & progress ---------- */
-function revDraw(){const ids=Object.keys(S.rev).filter(id=>M[id]).sort((a,b)=>(S.rev[b].n||0)-(S.rev[a].n||0));
- $('#revP').innerHTML=`<h2>${t('revTitle')}</h2><p class="pill">${t('revHow')}</p>`+(ids.length?`<div class="row2" style="justify-content:flex-start"><button class="btn" id="rQ" type="button">${t('revStart')}</button><button class="btn alt" id="rF" type="button">${t('tFill')}</button></div>
- <div class="list">${ids.map(id=>`<div class="li"><div><span class="en" data-o="${esc(id)}">${esc(M[id].w)}</span> <span class="ar" style="color:var(--mute)">— ${esc(M[id].ar)}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">${S.rev[id].n?t('wrongN')(S.rev[id].n):''}</span><button class="tb" data-x="${esc(id)}" type="button">${t('remove')}</button></div></div>`).join('')}</div>`:`<div class="empty">${t('revEmpty')}</div>`);
+const todayLog=()=>(S.stats.d||{})[dKey(today())]||[0,0,0,0];
+function planHTML(){const P=S.stats.p;if(!P||!P.n)return `<div class="plan off"><div><b>${t('planT')}</b><p class="hint" style="margin:4px 0 0">${t('planOff')}</p></div><button class="btn alt" type="button" id="plOn">${t('planOn')}</button></div>`;
+ const a=todayLog(),dn=dueIds().length,qT=Math.max(5,Math.round(P.m*.8)),la=Math.round(P.m*.4),lb=Math.round(P.m*.4),lc=Math.max(1,P.m-la-lb);
+ const row=(lbl,v,tot,act)=>`<div class="plRow"><span class="plL">${lbl}</span><div class="meter"><i style="width:${tot?Math.min(100,v/tot*100):100}%"></i></div><span class="plN ltr">${v} / ${tot}</span><button class="btn alt sm" type="button" data-pl="${act}" ${tot&&v>=tot?'disabled':''}>${t('go')}</button></div>`;
+ const allDone=a[0]>=P.n&&!dn&&a[2]>=qT;
+ return `<div class="plan"><div class="plHead"><b>${t('planT')}</b><button class="linkb" type="button" id="plEd">${t('planEdit')}</button></div>
+  ${row(t('pNew'),Math.min(a[0],P.n),P.n,'new')}${row(t('pRevd'),a[1],a[1]+dn,'rev')}${row(t('pQz'),Math.min(a[2],qT),qT,'quiz')}
+  <p class="hint" style="margin:8px 0 0">${allDone?`<b style="color:var(--ok)">${t('planDone')}</b>`:t('split')(la,lb,lc)}</p></div>`}
+function planEditHTML(){const P=S.stats.p||{n:10,m:15};return `<div class="plan"><div class="plHead"><b>${t('planT')}</b></div>
+ <label class="plF"><span>${t('planNew')}</span><select class="sel" id="plN">${[5,10,15,20,30].map(v=>`<option ${P.n===v?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label class="plF"><span>${t('planMin')}</span><select class="sel" id="plM">${[10,15,20,30,45,60].map(v=>`<option ${P.m===v?'selected':''}>${v}</option>`).join('')}</select></label>
+ <div class="row2" style="justify-content:flex-start"><button class="btn" type="button" id="plSv">${t('planSave')}</button>${S.stats.p?`<button class="btn alt" type="button" id="plX">${t('planStop')}</button>`:''}</div></div>`}
+function bindPlan(redraw){const P=$('#revP');
+ const on=$('#plOn');if(on)on.onclick=()=>{P.querySelector('.plan').outerHTML=planEditHTML();bindPlan(redraw)};
+ const ed=$('#plEd');if(ed)ed.onclick=()=>{P.querySelector('.plan').outerHTML=planEditHTML();bindPlan(redraw)};
+ const sv=$('#plSv');if(sv)sv.onclick=()=>{S.stats.p={n:+$('#plN').value,m:+$('#plM').value};persist();redraw()};
+ const x=$('#plX');if(x)x.onclick=()=>{delete S.stats.p;persist();redraw()};
+ P.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const k=b.dataset.pl;if(k==='new'){SC.onlyNew=true;const nx=W.find(w=>!S.learned[w.id]);if(nx){SC.set=nx.level+'-'+nx.set;studyNew()}location.hash='study'}else if(k==='rev'){Q.src='rev';location.hash='quiz'}else{location.hash='quiz'}})}
+function revDraw(){const T0=today(),ids=dueIds().sort((a,b)=>(S.rev[b].n||0)-(S.rev[a].n||0)||stage(a)-stage(b));
+ const all=Object.keys(S.rev).filter(id=>M[id]),tom=all.filter(id=>S.rev[id].d===T0+1).length,wk=all.filter(id=>S.rev[id].d>T0&&S.rev[id].d<=T0+7).length;
+ $('#revP').innerHTML=`<h2>${t('revTitle')}</h2>${planHTML()}
+ <div class="revSum"><div class="big1"><b>${ids.length}</b><span>${t('due')}</span></div><div class="up"><span class="chipS">${t('dueTom')(tom)}</span><span class="chipS">${t('dueWeek')(wk)}</span></div></div>
+ <p class="hint">${t('revHow2')}</p>`+(ids.length?`<div class="row2" style="justify-content:flex-start"><button class="btn" id="rQ" type="button">${t('lQ')}</button><button class="btn alt" id="rF" type="button">${t('lF')}</button><button class="btn alt" id="rL" type="button">${t('lL')}</button></div>
+ <div class="list">${ids.map(id=>`<div class="li"><div><span class="en" data-o="${esc(id)}">${esc(M[id].w)}</span> <span class="ar" style="color:var(--mute)">— ${arFmt(arParts(M[id].ar)[0]||'')}</span></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="pill">${t('boxN')(stage(id))}</span>${S.rev[id].n?`<span class="pill">${t('wrongN')(S.rev[id].n)}</span>`:''}<button class="tb" data-x="${esc(id)}" type="button">${t('remove')}</button></div></div>`).join('')}</div>`:`<div class="empty">${t('dueNone')}</div>`);
  const P=$('#revP');P.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>openWord(e.dataset.o,ids.map(i=>M[i])));P.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{delete S.rev[e.dataset.x];persist();revDraw()});
- if(ids.length){$('#rQ').onclick=()=>{Q.src='rev';location.hash='quiz'};$('#rF').onclick=()=>{FQ.src='rev';location.hash='fill'}}}
+ bindPlan(revDraw);
+ if(ids.length){$('#rQ').onclick=()=>{Q.src='rev';location.hash='quiz'};$('#rF').onclick=()=>{FQ.src='rev';location.hash='fill'};$('#rL').onclick=()=>{LS.src='rev';location.hash='listen'}}}
+/* ---------- my vocabulary (saved words: status + notes) ---------- */
+const V={f:'all',q:'',ed:''};
+function vocDraw(){const P=$('#vocP'),all=Object.keys(S.fav).filter(id=>M[id]).sort((a,b)=>M[a].w.localeCompare(M[b].w));
+ const cnt={l:0,k:0,m:0};all.forEach(id=>cnt[vStat(id)]++);
+ const q=V.q.toLowerCase(),nq=norm(V.q);const ids=all.filter(id=>(V.f==='all'||vStat(id)===V.f)&&(!q||M[id].w.toLowerCase().includes(q)||norm(M[id].ar).includes(nq)||norm(noteOf(id)).includes(nq)));
+ const seg=(id,st)=>`<div class="seg" role="group" aria-label="${t('stStat')}">${['l','k','m'].map(k=>`<button type="button" class="${st===k?'on '+k:''}" data-vs="${k}" data-id="${esc(id)}" aria-pressed="${st===k}">${t('vs'+k.toUpperCase())}</button>`).join('')}</div>`;
+ P.innerHTML=`<h2>${t('vTitle')}</h2><p class="hint" style="margin-top:0">${t('vHow')}</p>`+(all.length?`
+ <div class="vbar"><div class="chips">${[['all',t('vsAll'),all.length],['l',t('vsL'),cnt.l],['k',t('vsK'),cnt.k],['m',t('vsM'),cnt.m]].map(([k,n,c])=>`<button type="button" class="chip${V.f===k?' on':''} ${k}" data-vf="${k}">${n} <b>${c}</b></button>`).join('')}</div>
+ <div class="vtools"><input id="vQ" type="search" placeholder="${t('vSearch')}" value="${esc(V.q)}" aria-label="${t('vSearch')}"><button class="btn alt" type="button" id="vQz">${t('vQuiz')}</button></div></div>
+ <div class="vlist">${ids.length?ids.map(id=>{const w=M[id],st=vStat(id),nt=noteOf(id);return `<article class="vi ${st}" data-id="${esc(id)}">
+  <div class="vh"><div class="vw"><button class="linkb en" type="button" data-vo="${esc(id)}">${esc(w.w)}</button>${spkBtn(sayW(w),t('listenW'),'sm')}<span class="lv">${esc(w.level)}</span></div><button class="ib star on" type="button" data-vx="${esc(id)}" aria-label="${t('remove2')}" title="${t('remove2')}">${IC.starOn}</button></div>
+  <div class="vm ar">${arFmt(arParts(w.ar).slice(0,2).join('؛ '))}</div>${seg(id,st)}
+  ${V.ed===id?`<div class="vn"><textarea id="vNt" rows="3" placeholder="${t('notePh')}" aria-label="${t('note')}">${esc(nt)}</textarea><div class="row2" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" type="button" data-vsv="${esc(id)}">${t('planSave')}</button></div></div>`:nt?`<button type="button" class="vnote" data-ve="${esc(id)}"><b>📝 ${t('note')}</b><span>${esc(nt)}</span></button>`:`<button type="button" class="linkb vadd" data-ve="${esc(id)}">+ ${t('noteAdd')}</button>`}</article>`}).join(''):`<div class="empty">${t('vNone')}</div>`}</div>`:`<div class="empty">${t('vEmpty')}</div>`);
+ P.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{V.f=b.dataset.vf;vocDraw()});
+ const qi=$('#vQ');if(qi){qi.oninput=e=>{V.q=e.target.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{vocDraw();const n=$('#vQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}}
+ const qz=$('#vQz');if(qz)qz.onclick=()=>{Q.src='fav';location.hash='quiz'};
+ P.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>{setVStat(b.dataset.id,b.dataset.vs);vocDraw()});
+ P.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>openWord(b.dataset.vo,ids.map(i=>M[i])));
+ P.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{delete S.fav[b.dataset.vx];persist();vocDraw()});
+ P.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{V.ed=b.dataset.ve;vocDraw();const ta=$('#vNt');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}});
+ P.querySelectorAll('[data-vsv]').forEach(b=>b.onclick=()=>{setNote(b.dataset.vsv,$('#vNt').value);V.ed='';toast(t('noteSaved'));vocDraw()})}
+/* ---------- listening quiz ---------- */
+const LS={src:'all',mode:'w',n:0,c:0,w:null,opts:[],done:false,deck:[],key:'',armed:false,pick:-1};
+function lsNew(){const p=pool(LS.src);LS.done=false;LS.pick=-1;if(!p.length){LS.w=null;return lsDraw()}
+ const w=nextFrom(LS,p);LS.w=w;const sameSound=x=>x.w.toLowerCase()===w.w.toLowerCase()||sayW(x).toLowerCase()===sayW(w).toLowerCase();
+ const same=W.filter(x=>x.id!==w.id&&!sameSound(x)&&x.pos[0][0]===w.pos[0][0]&&x.ar!==w.ar);const d=[];for(const x of shuf(same.length>=3?same:W.filter(x=>x.id!==w.id&&!sameSound(x)))){if(!d.some(y=>y.ar===x.ar||y.w.toLowerCase()===x.w.toLowerCase()))d.push(x);if(d.length===3)break}
+ LS.opts=shuf([w,...d]);lsDraw();if(LS.armed)setTimeout(()=>{const b=$('#lsPlay');if(b&&LS.w===w)speak(sayW(w),b)},250)}
+function lsDraw(){const w=LS.w,P=$('#lsP');
+ const head=`<div class="bar"><div style="display:flex;gap:8px;flex-wrap:wrap">${srcSel('lsSrc',LS.src)}<select class="sel" id="lsMode" aria-label="${t('lsModeW')}"><option value="w" ${LS.mode==='w'?'selected':''}>${t('lsModeW')}</option><option value="m" ${LS.mode==='m'?'selected':''}>${t('lsModeM')}</option></select></div><span class="chipS">${t('score')(LS.c,LS.n)}</span></div>`;
+ if(!TTS.ok){P.innerHTML=head+`<div class="empty">${t('noTts')}</div>`;bindLs();return}
+ if(!w){P.innerHTML=head+`<div class="empty">${t('noWords')}</div>`;bindLs();return}
+ const reveal=LS.done?`<div class="lsAns anim"><div class="wrow"><span class="qw en">${esc(w.w)}</span><span class="lv">${w.level}</span></div><div class="ar lsM">${arFmt(w.ar)}</div></div>`:`<p class="pr">${LS.armed?t(LS.mode==='w'?'lsModeW':'lsModeM'):t('lsTap')}</p>`;
+ P.innerHTML=head+`<div class="qh anim"><div class="lsBox"><button class="lsPlay spk" id="lsPlay" type="button" aria-label="${t('lsPlay')}" title="${t('lsPlay')}">${SPK}</button><button class="btn alt sm" id="lsSlow" type="button">${t('lsSlow')}</button></div>${reveal}</div>
+ <div class="opts g2"${LS.mode==='w'?' dir="ltr"':''}>${LS.opts.map((o,i)=>{const cls=!LS.done?'':o.id===w.id?' right':i===LS.pick?' wrong':'';return optHTML(i,LS.mode==='w'?esc(o.w):arFmt(o.ar),(LS.mode==='w'?'en':'ar')+cls,`data-i="${i}" ${LS.done?'disabled':''}`)}).join('')}</div><div id="lsFb"></div>`;
+ if(!LS.armed)P.querySelector('.hint')||P.querySelector('.qh').insertAdjacentHTML('beforeend',`<p class="hint" style="margin-top:10px">${t('lsHow')}</p>`);
+ if(LS.done){const ok=LS.pick>=0&&LS.opts[LS.pick].id===w.id;$('#lsFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?IC.check:IC.x}${ok?t('right'):t('wrong')}</b><div class="eh" style="margin-top:8px"><span class="en">${esc(w.ex)}</span>${spkBtn(w.ex,t('listenS'),'sm')}</div><div class="ar" style="color:var(--mute);margin-top:4px">${esc(w.exAr)}</div></div><div class="row2"><button class="btn" id="lsNext" type="button">${t('nextQ')}</button></div>`}
+ bindLs()}
+function bindLs(){$('#lsSrc').onchange=e=>{LS.src=e.target.value;lsNew()};$('#lsMode').onchange=e=>{LS.mode=e.target.value;LS.done?lsDraw():lsNew()};
+ const pl=$('#lsPlay');if(!pl)return;
+ pl.onclick=e=>{e.stopPropagation();const first=!LS.armed;LS.armed=true;speak(sayW(LS.w),pl);if(first&&!LS.done){const pr=$('#lsP .pr');if(pr)pr.textContent=t(LS.mode==='w'?'lsModeW':'lsModeM')}};
+ $('#lsSlow').onclick=()=>{LS.armed=true;const r=TTS.rate;TTS.rate=.6;speak(sayW(LS.w),pl);TTS.rate=r};
+ $('#lsP').querySelectorAll('.opt[data-i]').forEach(b=>b.onclick=()=>{if(LS.done)return;LS.pick=+b.dataset.i;const ok=LS.opts[LS.pick].id===LS.w.id;LS.n++;if(ok)LS.c++;grade(LS.w.id,ok);LS.done=true;lsDraw();$('#lsNext').focus({preventScroll:true})});
+ const nx=$('#lsNext');if(nx)nx.onclick=()=>{LS.armed=true;lsNew()}}
 function updProg(){const tot=base.length||5000,n=base.filter(w=>S.learned[w.id]).length,p=Math.round(n/tot*1000)/10;$('#pct').textContent=p+'%';$('#pctTxt').textContent=`${n} / ${tot}`;
- $('#pBar').style.width=(n/tot*100)+'%';const rn=Object.keys(S.rev).filter(id=>!W.length||M[id]).length;$('#revN').textContent=rn;rn?$('#revN').removeAttribute('data-z'):$('#revN').setAttribute('data-z','');updLearnF()}
+ $('#pBar').style.width=(n/tot*100)+'%';const rn=W.length?dueIds().length:Object.keys(S.rev).filter(id=>due(id)).length;$('#revN').textContent=rn;rn?$('#revN').removeAttribute('data-z'):$('#revN').setAttribute('data-z','');updLearnF()}
 let resetArm=false;
-function progDraw(){const tot=base.length,n=base.filter(w=>S.learned[w.id]).length;
- $('#progP').innerHTML=`<h2>${t('progTitle')}</h2><p class="pill">${synced?esc(synced):t('syncOff')}</p><div class="stat"><div><b>${n}</b>${t('pLearned')} (${Math.round(n/tot*1000)/10}%)</div><div><b>${Object.keys(S.fav).length}</b>${t('pFav')}</div><div><b>${Object.keys(S.rev).length}</b>${t('pRev')}</div><div><b>${S.stats.q?Math.round(S.stats.c/S.stats.q*100)+'%':'—'}</b>${t('pAcc')} (${S.stats.c}/${S.stats.q})</div></div>
+function actHTML(){const d=S.stats.d||{},T0=today(),days=[];for(let i=29;i>=0;i--){const k=dKey(T0-i),a=d[k]||[0,0,0,0];days.push([k,a,a[0]+a[1]+a[2]])}
+ const mx=Math.max(1,...days.map(x=>x[2]));if(!days.some(x=>x[2]))return `<p class="hint">${t('actNone')}</p>`;
+ return `<div class="act" role="img" aria-label="${t('act30')}">${days.map(([k,a,v])=>`<span title="${esc(t('actDay')(k,a[0],a[1],a[2],a[2]?Math.round(a[3]/a[2]*100)+'%':'—'))}" style="height:${v?Math.max(8,v/mx*100):3}%" class="${v?'':'z'}"></span>`).join('')}</div><div class="actAx ltr"><span>${dKey(T0-29).slice(5)}</span><span>${dKey(T0).slice(5)}</span></div><p class="hint">${t('actLeg')}</p>`}
+function streak(){const d=S.stats.d||{},T0=today();const act=k=>{const a=d[dKey(k)];return a&&(a[0]+a[1]+a[2])>0};let i=act(T0)?T0:T0-1,n=0;while(act(i)){n++;i--}return n}
+function progDraw(){const tot=base.length,n=base.filter(w=>S.learned[w.id]).length,mast=base.filter(w=>S.learned[w.id]&&vStat(w.id)==='m').length,dn=dueIds().length;
+ const d=S.stats.d||{},T0=today();let q7=0,c7=0;for(let i=0;i<7;i++){const a=d[dKey(T0-i)];if(a){q7+=a[2];c7+=a[3]}}
+ $('#progP').innerHTML=`<h2>${t('progTitle')}</h2><p class="pill">${synced?esc(synced):t('syncOff')}</p><div class="stat"><div><b>${n}</b>${t('pLearned')} (${Math.round(n/tot*1000)/10}%)</div><div><b>${mast}</b>${t('pMast')}</div><div><b>${dn}</b>${t('pDue')}</div><div><b>${S.stats.q?Math.round(S.stats.c/S.stats.q*100)+'%':'—'}</b>${t('pAcc')} (${S.stats.c}/${S.stats.q})</div><div><b>${q7?Math.round(c7/q7*100)+'%':'—'}</b>${t('pAcc7')}</div><div><b>${streak()}</b>${t('pStreak')}</div><div><b>${Object.keys(S.fav).length}</b>${t('pFav')}</div></div>
+ <h3>${t('actT')} <span class="hint" style="font-weight:400">· ${t('act30')}</span></h3>${actHTML()}
  <h3>${t('byLevel')}</h3>${LV.map(l=>{const it=base.filter(w=>w.level===l),d=it.filter(w=>S.learned[w.id]).length;return `<div class="meterRow"><span class="lv" style="text-align:center">${l}</span><div class="meter"><i style="width:${d/it.length*100}%"></i></div><span class="pill ltr">${d} / ${it.length}</span></div>`}).join('')}
  <h3>${t('voice')}</h3><div id="vBox"></div>
  <h3>${t('backup')}</h3><p class="hint">${t('bkHow')}</p><div class="row2" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="bkD" type="button">${t('bkFile')}</button><label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">${t('bkLoad')}<input type="file" id="bkU" accept="application/json,.json,.txt" hidden></label></div><textarea id="bk" style="margin-top:10px" aria-label="${t('backup')}"></textarea><div class="row2" style="justify-content:flex-start"><button class="btn alt" id="bkC" type="button">${t('copy')}</button><button class="btn alt" id="bkR" type="button">${t('restore')}</button><button class="btn no" id="bkX" type="button">${t('reset')}</button></div>`;
@@ -781,10 +941,10 @@ function route(){if(!W.length)return;const h=location.hash.slice(1)||'browse';
  if(h.startsWith('w-')){const id=h.slice(2);if(M[id]){if(cur!==id)openWord(id,list.some(w=>w.id===id)?list:null)}return}
  if(!$('#ov').hidden){$('#ov').hidden=true;document.body.style.overflow='';cur=null}
  if(h==='stories'||h.startsWith('s-')){lastView=h;document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-stories');document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v==='stories'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#searchBox').hidden=true;stRoute(h);return}
- const v=['browse','study','quiz','fill','review','progress'].includes(h)?h:'browse';lastView=v;
+ const v=['browse','study','quiz','fill','listen','review','vocab','progress'].includes(h)?h:'browse';lastView=v;
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#searchBox').hidden=v!=='browse';
- if(v==='browse')render();if(v==='quiz')quizNew();if(v==='fill')fillNew();if(v==='study'){if(!SC.items.length)studyNew();else studyDraw()}if(v==='review')revDraw();if(v==='progress')progDraw()}
+ if(v==='browse')render();if(v==='quiz')quizNew();if(v==='fill')fillNew();if(v==='study'){if(!SC.items.length)studyNew();else studyDraw()}if(v==='review')revDraw();if(v==='progress')progDraw();if(v==='listen')lsNew();if(v==='vocab')vocDraw()}
 window.addEventListener('hashchange',route);
 applyLang();updProg();load().catch(e=>{$('#loading').textContent='⚠ '+e.message});
 }
